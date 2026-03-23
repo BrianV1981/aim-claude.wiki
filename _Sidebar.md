@@ -13,5 +13,7 @@
 * [[The DataJack Protocol]]
 * [[The GitOps Bridge|Feature-GitOps-Bridge]]
 
+* [[The Universal Skills Framework|Feature-Universal-Skills]]
+
 ## Development
 * [[Roadmap]]
