@@ -15,5 +15,8 @@
 
 * [[The Universal Skills Framework|Feature-Universal-Skills]]
 
+## Benchmarks
+* [[The Vibe Coding Trap|Benchmark-Vibe-Coding]]
+
 ## Development
 * [[Roadmap]]
