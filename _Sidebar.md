@@ -7,11 +7,11 @@
 * [[Technical Specification]]
 
 ## Key Features
-* [[Feature-Cascading-Memory|The Cascading Memory Engine]]
-* [[Feature-Hybrid-RAG|Hybrid RAG (Semantic + Lexical)]]
-* [[Feature-Cognitive-Routing|Cognitive Routing]]
+* [[The Cascading Memory Engine|Feature-Cascading-Memory]]
+* [[Hybrid RAG (Semantic + Lexical)|Feature-Hybrid-RAG]]
+* [[Cognitive Routing|Feature-Cognitive-Routing]]
 * [[The DataJack Protocol]]
-* [[Feature-GitOps-Bridge|The GitOps Bridge]]
+* [[The GitOps Bridge|Feature-GitOps-Bridge]]
 
 ## Development
 * [[Roadmap]]
