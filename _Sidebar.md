@@ -16,6 +16,7 @@
 * [[The Universal Skills Framework|Feature-Universal-Skills]]
 
 ## Benchmarks
+* [[The Base-Weight Ceiling (Epistemic Certainty)|Benchmark-Epistemic-Certainty]]
 * [[The Vibe Coding Trap|Benchmark-Vibe-Coding]]
 
 ## Development
