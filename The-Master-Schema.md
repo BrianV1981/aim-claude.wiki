@@ -6,15 +6,15 @@ This document is the definitive architectural map for the A.I.M. platform. It de
 
 ## SECTION 1: THE ROOT ARCHITECTURE
 
-### 1.1 `GEMINI.md` (The Index & Soul)
+### 1.1 `CLAUDE.md` (The Index & Soul)
 - **Role:** Lean Orchestrator & Cognitive Baseline.
 - **Function:** It is an explicit **Table of Contents**. Instead of holding massive walls of text, it directs the agent to query the **Engram DB** for technical policies.
 - **Cognitive Guardrails:** It permanently encodes the Operator's chosen grammar level, execution mode (Autonomous vs Cautious), and the "Token-Saver" conciseness mandate.
 
-### 1.2 The Initialization Overhaul (`aim init`)
+### 1.2 The Initialization Overhaul (`aim-claude init`)
 - **Function:** A dynamic, decoupled scaffolding wizard.
 - **Clean Sweep:** Allows the user to independently wipe Project Docs (Roadmap, Changelog) and/or the AI Brain (Engram DB) when repurposing the A.I.M. template for a new codebase.
-- **The TUI Updater:** If behavioral questions are skipped during installation, the Operator can hot-swap the AI's personality and rules dynamically using the `aim tui` cockpit.
+- **The TUI Updater:** If behavioral questions are skipped during installation, the Operator can hot-swap the AI's personality and rules dynamically using the `aim-claude tui` cockpit.
 
 ---
 
@@ -27,7 +27,7 @@ During initialization, A.I.M. indexes this Handbook and core project directives.
 ### 2.2 Synapse Ingestion
 The `synapse/` folder is a dedicated intake zone. Any technical references dropped here are recursively indexed as `expert_knowledge`.
 
-### 2.3 The Synapse Exchange (`aim exchange`)
+### 2.3 The Synapse Exchange (`aim-claude exchange`)
 Expertise is portable. A.I.M. can `export` its indexed knowledge into compressed `.aim` packs, allowing you to share a pre-trained "Python Expert" or "Solana Architect" brain with other machines without re-indexing.
 
 ---
@@ -42,19 +42,19 @@ Memory is refined through a tiered, self-cleaning hierarchy to prevent knowledge
 - **Output:** A concise technical narrative saved to `memory/hourly/`.
 
 ### 3.2 Tier 2: Daily Distillation (`src/tier2_daily_summarizer.py`)
-- **Trigger:** Triggered via `aim memory`.
+- **Trigger:** Triggered via `aim-claude memory`.
 - **Function:** Squashes the 24 hourly logs into a **Daily Proposal** (a Git-style diff proposing what to add/remove from your `core/MEMORY.md`). **Automatically deletes the hourly logs** upon completion.
 
 ### 3.3 Tier 3: Weekly Arc (`src/tier3_weekly_summarizer.py`)
-- **Trigger:** Triggered via `aim memory`.
+- **Trigger:** Triggered via `aim-claude memory`.
 - **Function:** Synthesizes the 7 Daily Proposals into a condensed **Weekly Proposal**. **Automatically deletes the daily logs** upon completion.
 
 ### 3.4 Tier 4: The Apex Proposer (`src/tier4_memory_proposer.py`)
-- **Trigger:** Triggered via `aim memory`.
+- **Trigger:** Triggered via `aim-claude memory`.
 - **Function:** Synthesizes the Weekly Proposals into the definitive **Monthly Proposal**.
 
-### 3.5 The Rolling Proposal (`aim commit`)
-The beauty of the Cascading Sieve is that you do not have to wait a month to update your memory. You can type `aim commit` at *any time* after 24 hours. The command simply grabs the *most recent, highest-tier proposal available* (Daily, Weekly, or Monthly), applies it to your `core/MEMORY.md`, and instantly deletes all underlying scaffolding.
+### 3.5 The Rolling Proposal (`aim-claude commit`)
+The beauty of the Cascading Sieve is that you do not have to wait a month to update your memory. You can type `aim-claude commit` at *any time* after 24 hours. The command simply grabs the *most recent, highest-tier proposal available* (Daily, Weekly, or Monthly), applies it to your `core/MEMORY.md`, and instantly deletes all underlying scaffolding.
 
 ---
 
@@ -71,13 +71,13 @@ The beauty of the Cascading Sieve is that you do not have to wait a month to upd
 
 ## SECTION 5: SYSTEM MAINTENANCE & UPDATES
 
-### 5.1 The Sovereign Update (`aim update`)
+### 5.1 The Sovereign Update (`aim-claude update`)
 - **Role:** High-Fidelity Sync.
 - **Function:** Automates the lifecycle of keeping A.I.M. current.
 - **Protocol:**
   1. **Source Sync:** Performs a `git pull origin main` to fetch the latest TUI, scripts, and engine logic.
-  2. **Hook Refresh:** Re-registers all system hooks to ensure the local Gemini CLI is utilizing the latest architectural guardrails.
-  3. **Data Preservation (Safe Update):** The update logic explicitly protects your **Personality Trinity** (`GEMINI.md`, `USER.md`, `MEMORY.md`). These files are never overwritten, ensuring the bot's soul remains intact across versions.
+  2. **Hook Refresh:** Re-registers all system hooks to ensure the local Claude Code is utilizing the latest architectural guardrails.
+  3. **Data Preservation (Safe Update):** The update logic explicitly protects your **Personality Trinity** (`CLAUDE.md`, `USER.md`, `MEMORY.md`). These files are never overwritten, ensuring the bot's soul remains intact across versions.
 
 ---
 
@@ -86,7 +86,7 @@ The beauty of the Cascading Sieve is that you do not have to wait a month to upd
 A.I.M. maintains technical continuity through a dual-mode ingestion engine within `src/bootstrap_brain.py`. This ensures that active instructions stay current while expert knowledge remains permanent.
 
 ### 6.1 Foundation Sync (Active Instructions)
-- **Scope:** `GEMINI.md`, `core/MEMORY.md`, and all files in `docs/`.
+- **Scope:** `CLAUDE.md`, `core/MEMORY.md`, and all files in `docs/`.
 - **Logic:** These files are **Synchronized**. 
 - **The Self-Healing Trigger (JIT):** There is no heavy background daemon monitoring these files. Instead, A.I.M. uses a "Just-In-Time" (JIT) sync. Every time a new session starts, the `context_injector.py` hook explicitly checks the file modification timestamps against the Engram DB. 
 - **Behavior:** If it detects that a human operator manually edited `MEMORY.md` or a docs file, it instantly spins up a silent background thread to overwrite the old engrams with the new version before the agent even reads the first prompt. This ensures A.I.M. always follows the absolute current project mandates without requiring manual re-indexing commands.
@@ -107,24 +107,24 @@ A.I.M. is designed to integrate seamlessly with your wider engineering ecosystem
 
 ### 7.1 The Universal Hub (Cockpit)
 - **Role:** Centralized configuration for all reasoning models.
-- **Function:** The `aim tui` supports OAuth (Google CLI, Codex CLI), API Keys, OpenRouter, and local Ollama routing. It includes **Cognitive Health Checks** to verify provider integrity in real-time.
+- **Function:** The `aim-claude tui` supports API Keys, OpenRouter, and local Ollama routing. It includes **Cognitive Health Checks** to verify provider integrity in real-time.
 
 ### 7.2 Model Context Protocol (MCP) Server
 - **Role:** IDE Integration.
-- **Function:** A built-in `fastmcp` server (`src/mcp_server.py`) exposes the A.I.M. Engram DB as a standard tool. This allows IDEs like Cursor and VS Code, or agents like Claude Desktop, to natively query your project's historical continuity and mandates.
+- **Function:** A built-in `fastmcp` server (`scripts/mcp_server_claude.py`) exposes the A.I.M. Engram DB as a standard tool. This allows IDEs like Cursor and VS Code, or agents like Claude Code, to natively query your project's historical continuity and mandates.
 
 ### 7.3 Sovereign Sync (Git Synchronization)
 - **Role:** Binary Conflict Resolution.
-- **Function:** SQLite databases (`engram.db`) cause binary merge conflicts in Git. A.I.M. circumvents this by translating the database into deterministic `.jsonl` files (`archive/sync/`) during `aim push` and `aim sync`. When you run `aim update` on another machine, it surgically ingests those `.jsonl` files back into the local database, allowing seamless multi-device brain synchronization.
+- **Function:** SQLite databases (`engram.db`) cause binary merge conflicts in Git. A.I.M. circumvents this by translating the database into deterministic `.jsonl` files (`archive/sync/`) during `aim-claude push` and `aim-claude sync`. When you run `aim-claude update` on another machine, it surgically ingests those `.jsonl` files back into the local database, allowing seamless multi-device brain synchronization.
 
 ### 7.4 The "Index-First" Retrieval Protocol
 - **Role:** Token-Efficient Discovery.
-- **Command:** `aim map`
+- **Command:** `aim-claude map`
 - **Function:** Instead of performing a blind, high-token search, A.I.M. can first pull a surgical "Knowledge Map" (a list of all indexed documents and session IDs). This allows the agent to see *what* is known before deciding *where* to search, scaling the architecture to massive ecosystem-level projects without hitting context limits.
 
 ### 7.5 The Universal Skills Framework
 - **Role:** CLI-Agnostic Action Execution.
-- **Function:** The `skills/` directory allows the Operator to drop executable scripts (Python/Bash) alongside a `SKILL.md` manifest. The A.I.M. MCP server automatically registers these scripts as standardized tools, making them instantly available to any connected agent (Cursor, Claude Code, Gemini) without requiring platform-specific adapter code.
+- **Function:** The `skills/` directory allows the Operator to drop executable scripts (Python/Bash) alongside a `SKILL.md` manifest. The A.I.M. MCP server automatically registers these scripts as standardized tools, making them instantly available to any connected agent (Cursor, Claude Code) without requiring platform-specific adapter code.
 
 ---
 
@@ -165,24 +165,24 @@ Every functional change, bug fix, or new feature **MUST** be governed by the TDD
 
 A.I.M. enforces a strict, automated versioning system to maintain a pristine historical ledger of all modifications without requiring manual human tracking.
 
-### 10.1 Issue-Driven Development (`aim bug` & `aim fix`)
-- **`aim bug <description>`:** Grabs the `FALLBACK_TAIL.md` crash logs and automatically creates a highly structured GitHub Issue via the `gh` CLI.
-- **`aim fix <id>`:** Automatically checks out a clean Git branch (`fix/issue-<id>`) to enforce strict TDD isolation before any code is written.
+### 10.1 Issue-Driven Development (`aim-claude bug` & `aim-claude fix`)
+- **`aim-claude bug <description>`:** Grabs the `FALLBACK_TAIL.md` crash logs and automatically creates a highly structured GitHub Issue via the `gh` CLI.
+- **`aim-claude fix <id>`:** Automatically checks out a clean Git branch (`fix/issue-<id>`) to enforce strict TDD isolation before any code is written.
 
 ### 10.2 The Mandatory Rule
 Every GitHub repository managed by A.I.M. **MUST** utilize a Semantic Release Pipeline. 
 
 ### 10.3 The Atomic Deployment Rule
 A.I.M. strictly follows a **Continuous Release** methodology rather than batched human releases. 
-- **The Rule:** AI agents are strictly forbidden from executing raw `git commit` or `git push` commands. Every single bug fix or isolated feature addition must be deployed immediately using its own `aim push` command.
+- **The Rule:** AI agents are strictly forbidden from executing raw `git commit` or `git push` commands. Every single bug fix or isolated feature addition must be deployed immediately using its own `aim-claude push` command.
 - **The Lifecycle:** You must never batch multiple disparate changes into a single mega-commit. When executing code changes, you must follow this isolated lifecycle:
-  1. **Report:** Use `aim bug "description"` to log the issue.
-  2. **Isolate:** Use `aim fix <id>` to check out a clean branch.
-  3. **Release:** Use `aim push "Prefix: msg"` to deploy atomically.
+  1. **Report:** Use `aim-claude bug "description"` to log the issue.
+  2. **Isolate:** Use `aim-claude fix <id>` to check out a clean branch.
+  3. **Release:** Use `aim-claude push "Prefix: msg"` to deploy atomically.
 - **The Rationale:** This guarantees that the `CHANGELOG.md` is built from short, concise, and hyper-focused entries. It ensures that if a regression occurs, the operator can instantly revert a specific version (e.g., `v1.0.6`) without throwing away unrelated code bundled in a massive mega-commit.
 
-### 10.4 Conventional Commits (`aim push`)
-To drive this automation, all commit messages executed by the agent must follow the Conventional Commits specification. The `aim push` command explicitly parses these prefixes to calculate version numbers and generate changelogs:
+### 10.4 Conventional Commits (`aim-claude push`)
+To drive this automation, all commit messages executed by the agent must follow the Conventional Commits specification. The `aim-claude push` command explicitly parses these prefixes to calculate version numbers and generate changelogs:
 - `Feature: ...` (Triggers a Minor version bump)
 - `Fix: ...` (Triggers a Patch version bump)
 - `Docs: ...` (Documentation only, no version bump)
@@ -190,7 +190,7 @@ To drive this automation, all commit messages executed by the agent must follow 
 - `BREAKING CHANGE: ...` (Triggers a Major version bump)
 
 ### 10.5 Automated Changelog
-The public face of A.I.M.'s memory is the `CHANGELOG.md`. This file is not written by hand or generated by a summarizer LLM. It is strictly assembled by the Semantic Release engine reading the commit history during `aim push`, ensuring absolute fidelity between the code shipped and the history recorded.
+The public face of A.I.M.'s memory is the `CHANGELOG.md`. This file is not written by hand or generated by a summarizer LLM. It is strictly assembled by the Semantic Release engine reading the commit history during `aim-claude push`, ensuring absolute fidelity between the code shipped and the history recorded.
 
 ---
 

@@ -19,7 +19,7 @@
 ## 3. The "Photograph" Effect (Hybrid Fusion)
 Human memory works via hybrid retrieval. If someone asks, *"Do you remember that time?"* (Semantic), you might draw a blank. But if they show you a specific photograph (Lexical), the entire context of the memory floods back.
 
-When A.I.M. executes `aim search "query"`:
+When A.I.M. executes `aim-claude search "query"`:
 1.  It runs the query through the Nomic embedding model to find the closest semantic vectors.
 2.  It runs the exact same query through the SQLite FTS5 index to find exact string matches using the BM25 algorithm.
 3.  It merges both lists, deduplicates the fragments, and hands the AI an absolute, mathematically perfect subset of context.

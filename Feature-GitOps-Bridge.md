@@ -13,24 +13,24 @@ If an agent wants to change code, it must follow the 3-step DevOps lifecycle.
 
 ## 2. The 3-Step Lifecycle
 
-### Step 1: The Reporter (`aim bug`)
-*   **Action:** `aim bug "Description of the problem"`
+### Step 1: The Reporter (`aim-claude bug`)
+*   **Action:** `aim-claude bug "Description of the problem"`
 *   **Mechanism:** A.I.M. reads the `FALLBACK_TAIL.md` (the last 10 turns of raw JSON crash data), wraps it in a collapsible markdown block, and uses the `gh` CLI to instantly create a highly structured bug ticket on the remote GitHub repository.
 
-### Step 2: The Isolation (`aim fix`)
-*   **Action:** `aim fix <issue_id>`
+### Step 2: The Isolation (`aim-claude fix`)
+*   **Action:** `aim-claude fix <issue_id>`
 *   **Mechanism:** Instantly executes `git checkout -b fix/issue-<id>`. This physically prevents the agent from contaminating the `main` branch while iterating through test-driven development (TDD) failures.
 
-### Step 3: The Semantic Release (`aim push`)
-*   **Action:** `aim push "Fix: Patched the auth logic (Closes #4)"`
+### Step 3: The Semantic Release (`aim-claude push`)
+*   **Action:** `aim-claude push "Fix: Patched the auth logic (Closes #4)"`
 *   **Mechanism:** This is the crown jewel of the GitOps Bridge. 
     1.  It reads the `Fix:` prefix.
     2.  It reads the `VERSION` file and mathematically calculates a SemVer patch bump (e.g., `v1.2.0` ➔ `v1.2.1`).
     3.  It automatically formats and prepends the new release to the `CHANGELOG.md`.
     4.  It stages, commits, and pushes the code to the isolated branch.
 
-## 3. The Phase Protocol (`aim promote`)
-When the feature is complete and the tests are green, the `aim promote` command automates the entire Senior DevOps merge lifecycle:
+## 3. The Phase Protocol (`aim-claude promote`)
+When the feature is complete and the tests are green, the `aim-claude promote` command automates the entire Senior DevOps merge lifecycle:
 1. Checks out `main`.
 2. Creates an immutable archive branch of the *current* state of main (e.g., `archive-phase-24-20260323`).
 3. Merges the dev branch into `main`.

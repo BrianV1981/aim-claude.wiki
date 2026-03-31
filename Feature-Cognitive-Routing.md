@@ -7,18 +7,18 @@
 ---
 
 ## The Universal Hub (The Cockpit)
-A.I.M. is completely model-agnostic. The `aim tui` command opens the Sovereign Cockpit, allowing you to route different tiers of the architecture to completely different API providers (Google, OpenAI, Anthropic, OpenRouter, or Local Ollama).
+A.I.M. is completely model-agnostic. The `aim-claude config` command opens the Sovereign Cockpit, allowing you to route different tiers of the architecture to completely different API providers (Google, OpenAI, Anthropic, OpenRouter, or Local Ollama).
 
 ### 1. The Frontal Lobe (Maximum Reasoning)
 *   **Assignment:** The Default Agent.
-*   **Model:** Gemini 3.1 Pro or Claude 3.5 Sonnet.
+*   **Model:** Claude Sonnet or another flagship model.
 *   **Use Case:** Writing complex Rust backends, debugging React states, and making deep architectural decisions. You pay the premium API price because you need maximum logic.
 
 ### 2. The Muscle (The Zero-Dollar Brain)
 *   **Assignment:** The Tier 1 Harvester / The Indexer.
-*   **Model:** Local Ollama (Llama-3 8B) or Gemini Flash.
+*   **Model:** Local Ollama (Llama-3 8B) or a lightweight flash-tier model.
 *   **Use Case:** Reading 10,000 lines of JSON to extract the "Signal Skeleton."
-*   **The Secret:** Smaller models typically fail at complex RAG pipelines due to hallucination or sequential tool spam. A.I.M. solves this via the **Explicit Guardrails** toggle during `aim init`. 
+*   **The Secret:** Smaller models typically fail at complex RAG pipelines due to hallucination or sequential tool spam. A.I.M. solves this via the **Explicit Guardrails** toggle during `aim-claude init`. 
 
 ## The "Token Tax" (Explicit Guardrails)
 When you assign a local, lightweight model to handle your background tasks, A.I.M. automatically injects a rigid, ALL-CAPS behavioral matrix into the prompt:

@@ -12,21 +12,21 @@ Transform A.I.M. into a professional-grade, self-maintaining intelligence layer 
     - *The Looting Loop:* Checks `gh issue list`. If there are open bugs, it directs the AI to isolate a branch and patch them.
     - *The Nav Loop:* Checks `git status`. If there are uncommitted files, it commands the AI to finish its current thought and push.
     - *The Buff Loop:* If the environment is completely green, it commands the AI to read `ROADMAP.md` and start the next phase.
-- [x] **Daemon TUI Controls:** Add a "Manage Autonomous Daemon" menu to `aim tui` to allow the operator to set sleep intervals, toggle diagnostic checks, or kill the background process.
+- [x] **Daemon TUI Controls:** Add a "Manage Autonomous Daemon" menu to `aim-claude tui` to allow the operator to set sleep intervals, toggle diagnostic checks, or kill the background process.
 
 ## Phase 29: The Universal Skills Framework (MCP-Driven Actions) [COMPLETED]
 - [x] **The Skills Directory:** Create a `skills/` folder where operators can drop executable Python/Bash scripts paired with a `SKILL.md` manifest.
-- [x] **MCP Tool Translation:** Update the `fastmcp` server (`src/mcp_server.py`) to automatically read the `skills/` directory and expose every script as an official MCP Tool.
-- [x] **CLI-Agnostic Execution:** Because skills are routed through the standardized MCP protocol, Gemini CLI, Claude Code, and Codex will all natively inherit the ability to trigger these custom actions without needing CLI-specific adapter code.
+- [x] **MCP Tool Translation:** Update the `fastmcp` server (`scripts/mcp_server_claude.py`) to automatically read the `skills/` directory and expose every script as an official MCP Tool.
+- [x] **CLI-Agnostic Execution:** Because skills are routed through the standardized MCP protocol, Claude Code and other MCP-compatible agents will natively inherit the ability to trigger these custom actions without needing CLI-specific adapter code.
 - [x] **Phase 29.5 (The Skill Sandbox):** Implement bubblewrap (`bwrap`) to enforce a read-only filesystem, kill network access, and apply a 60-second hard timeout for absolute RCE protection.
 
 ## Phase 28: Auto-Memory Distillation (Total Autonomy) [COMPLETED]
-- [x] **Autonomous Core Commits:** Remove the human "airgap" for core memory updates. Allow the system to automatically run `aim commit` at a designated tier.
-- [x] **TUI Toggle:** Add a configuration slider in the `aim tui` to select the auto-commit frequency (e.g., Off, Daily, Weekly, Monthly).
+- [x] **Autonomous Core Commits:** Remove the human "airgap" for core memory updates. Allow the system to automatically run `aim-claude commit` at a designated tier.
+- [x] **TUI Toggle:** Add a configuration slider in the `aim-claude tui` to select the auto-commit frequency (e.g., Off, Daily, Weekly, Monthly).
 - [x] **The Monthly Default:** Turn T4 (Monthly) Auto-Commit ON by default. This guarantees that even if the operator ignores the memory pipeline, the agent acts as a living organism, slowly and methodically evolving its fundamental `MEMORY.md` over time.
 
-## Phase 27: CLI Agnosticism Expansion (The Big 3) [PLANNED]
-- [ON HOLD] **Claude Code Integration:** Map A.I.M.'s hook and transcription lifecycle to the newly released Anthropic Claude Code CLI.
+## Phase 27: CLI Agnosticism Expansion (The Big 3) [COMPLETED]
+- [x] **Claude Code Integration:** Migrated A.I.M.'s hook and transcription lifecycle to the Anthropic Claude Code CLI. Hooks (`cognitive_mantra.py`, `failsafe_context_snapshot.py`, `context_injector.py`) are registered in `.claude/settings.json`. MCP server moved to `scripts/mcp_server_claude.py`. Root config renamed from `GEMINI.md` to `CLAUDE.md`.
 - [IN PROGRESS] **Codex Hardening:** Finalize the Codex JSONL parsing logic to ensure `extract_signal.py` perfectly handles Codex's native `agent-turn-complete` history.
 - [ ] **Ollama CLI Routing:** Build a lightweight interceptor for the standard Ollama CLI to allow offline-only hackers to utilize the Engram DB.
 
@@ -39,13 +39,13 @@ Transform A.I.M. into a professional-grade, self-maintaining intelligence layer 
 - [x] **DRY Refactoring:** Extract duplicated `commit_proposal()` logic from the deep restore scripts into a shared utility, and fix chronological sorting bugs.
 
 ## Phase 25: The Initialization Overhaul (Polishing & Profiling) [COMPLETED]
-- [x] **The "Clean Sweep" Protocol (Decoupled):** Overhaul `aim init` to separate the workspace from the brain:
+- [x] **The "Clean Sweep" Protocol (Decoupled):** Overhaul `aim-claude init` to separate the workspace from the brain:
     - *Prompt 1 (Workspace):* "Keep project docs or start fresh?" (Wipes `ROADMAP.md`, `CHANGELOG.md` if fresh).
     - *Prompt 2 (Brain):* "Sync existing Brain or wipe memory?" (Imports or deletes `archive/sync/` JSONL files). This allows users to start a new codebase but plug in an experienced, pre-trained AI brain.
-- [x] **The Index-Style `GEMINI.md`:** Stop generating a massive wall of text. `GEMINI.md` becomes a lean "Table of Contents" that strictly points the AI to `A_I_M_HANDBOOK.md` for rules and `ROADMAP.md` for tasks.
-- [x] **Idiot-Proof Retrieval Instructions:** Explicitly document the `aim search "query"` command in `GEMINI.md`. Add the conditional directive: *"When a deep search is required, `aim map` exists,"* preventing agents from spamming the map command for simple tasks.
-- [x] **Behavioral & Cognitive Guardrails:** Add interactive prompts during `aim init` to set the agent's Execution Mode (Autonomous vs. Cautious) and Grammar/Conciseness level.
-- [x] **TUI Onboarding Updater:** Allow users to "Skip" the behavioral questions during init. If skipped, inject a note into `GEMINI.md` directing them to run `aim tui`. Add a new menu in `aim tui` to dynamically update the Operator Profile and Behavioral Guardrails at any time without re-running `setup.sh`.
+- [x] **The Index-Style `CLAUDE.md`:** Stop generating a massive wall of text. `CLAUDE.md` becomes a lean "Table of Contents" that strictly points the AI to `A_I_M_HANDBOOK.md` for rules and `ROADMAP.md` for tasks.
+- [x] **Idiot-Proof Retrieval Instructions:** Explicitly document the `aim-claude search "query"` command in `CLAUDE.md`. Add the conditional directive: *"When a deep search is required, `aim-claude map` exists,"* preventing agents from spamming the map command for simple tasks.
+- [x] **Behavioral & Cognitive Guardrails:** Add interactive prompts during `aim-claude init` to set the agent's Execution Mode (Autonomous vs. Cautious) and Grammar/Conciseness level.
+- [x] **TUI Onboarding Updater:** Allow users to "Skip" the behavioral questions during init. If skipped, inject a note into `CLAUDE.md` directing them to run `aim-claude tui`. Add a new menu in `aim-claude tui` to dynamically update the Operator Profile and Behavioral Guardrails at any time without re-running `setup.sh`.
 - [x] **Hybrid Retrieval (Lexical + Semantic):** Upgrade `src/retriever.py` to support exact-match keyword search (FTS) alongside the existing Vector search, solving the "variable name lookup" weakness of pure semantic RAG.
 - [x] **Grok Profiling Integration:** Provide a direct hyperlink to X.com and an optimized Grok prompt during initialization. Save the resulting profile to `synapse/OPERATOR_PROFILE.md` so the personal context lives in the Engram DB, not the root prompt.
 
@@ -55,11 +55,11 @@ Transform A.I.M. into a professional-grade, self-maintaining intelligence layer 
 - [x] **The Tier 1 Bouncer:** Update `tier1_hourly_summarizer.py` and `indexer.py` to parse incoming JSONs for the subagent tag. If found, the scripts skip the file, preventing contractor noise from polluting the `memory/hourly` logs and the `engram.db`.
 
 ## Phase 23: The GitOps Bridge (Issue-Driven Architecture) [COMPLETED]
-- [x] **Native Issue Tracking (`aim bug`):** Integrate GitHub CLI (`gh`) to allow A.I.M. to automatically create highly-structured bug tickets directly from the terminal, attaching the `FALLBACK_TAIL.md` for zero-friction stack traces.
-- [x] **Branch-to-Issue Binding (`aim fix <id>`):** Automate the TDD loop. A.I.M. checks out a specific fix branch and pulls the issue context into the active session.
+- [x] **Native Issue Tracking (`aim-claude bug`):** Integrate GitHub CLI (`gh`) to allow A.I.M. to automatically create highly-structured bug tickets directly from the terminal, attaching the `FALLBACK_TAIL.md` for zero-friction stack traces.
+- [x] **Branch-to-Issue Binding (`aim-claude fix <id>`):** Automate the TDD loop. A.I.M. checks out a specific fix branch and pulls the issue context into the active session.
 - [x] **Semantic Release Pipeline:** 
     - *Concept:* Implement an automated Changelog generator (based on the "Keep a Changelog" and Conventional Commits standards).
-    - *Mechanism:* Update `aim push` to parse structured commit messages and automatically generate/update a human-readable `CHANGELOG.md` with version numbers, feature additions, and bug fixes.
+    - *Mechanism:* Update `aim-claude push` to parse structured commit messages and automatically generate/update a human-readable `CHANGELOG.md` with version numbers, feature additions, and bug fixes.
     - *Goal:* Turn GitHub Issues and the `CHANGELOG.md` into the formal, public System of Record for the exoskeleton's evolution.
 
 ## Phase 22: CLI Agnosticism (The Codex Port) [COMPLETED]
@@ -69,10 +69,10 @@ Transform A.I.M. into a professional-grade, self-maintaining intelligence layer 
     - *Failsafe Snapshot:* Map the `AfterTool` logic to Codex's `agent-turn-complete` hook to continually write the Dead Man's Switch (`FALLBACK_TAIL.md`).
 - [x] **The Dual-Soul Repository:** Ship the standalone Codex repository with `AGENTS.md` and default fallback paths configured for `~/.codex/memories`.
 - [x] **The First Public DataJack Release:** Generate and release `python314.engram` as the first public DataJack cartridge to seed the ecosystem.
-    - *Clean Shutdown:* Bind the Distiller (`aim handoff`) to Codex's `Stop` hook to automatically generate the `CURRENT_PULSE.md` on agent exit.
+    - *Clean Shutdown:* Bind the Distiller (`aim-claude handoff`) to the `Stop` hook to automatically generate the `CURRENT_PULSE.md` on agent exit.
 - [x] **Log Parsing Engine:** Write a new parser for `extract_signal.py` that reads Codex's specific transcript format (e.g., `~/.codex/memories`) to extract the intent/thought skeleton.
-- [x] **Dynamic Soul Generation:** Update `aim init` to generate an `AGENTS.md` (Codex) or `GEMINI.md` (Gemini CLI) based on the user's environment.
-- [x] **Config Wiring:** Update `aim init` to conditionally write A.I.M. hook mappings into `~/.codex/hooks.json`.
+- [x] **Dynamic Soul Generation:** Update `aim-claude init` to generate an `AGENTS.md` (Codex) or `CLAUDE.md` (Claude Code) based on the user's environment.
+- [x] **Config Wiring:** Update `aim-claude init` to conditionally write A.I.M. hook mappings into the appropriate hooks config.
 
 ## Phase 21: The Cascading Memory Engine (Self-Cleaning Distillation) [COMPLETED]
 - [x] **The Significance Filter (Hourly):** Restore the 5-line delta logic to trigger the background extraction script automatically.
@@ -83,7 +83,7 @@ Transform A.I.M. into a professional-grade, self-maintaining intelligence layer 
     - *Goal:* Ensure the `memory/` folder physically cannot bloat. Once 24 hourly logs are rolled into a Daily Report, the hourlies are deleted. Once 7 Dailies are rolled into a Weekly Arc, the Dailies are deleted.
 - [x] **The Dual-Target Pulse (Obsidian Native):** 
     - *Concept:* Keep the AI's context lean while preserving a rich history for human visualization in Obsidian.
-    - *Mechanism:* `aim handoff` will generate two copies: a single `CURRENT_PULSE.md` for the AI, and a timestamped copy in `memory/pulses/` for Obsidian.
+    - *Mechanism:* `aim-claude handoff` will generate two copies: a single `CURRENT_PULSE.md` for the AI, and a timestamped copy in `memory/pulses/` for Obsidian.
     - *Formatting:* The AI will output Obsidian-native markdown, including YAML frontmatter, tags (e.g., `#bugfix`), and explicit wikilinks (e.g., `[[src/main.py]]`) to construct a visual graph.
 - [x] **Obsidian Failsafe Sync:** Ensure the clean `.md` output of this cascading system is perfectly mapped for local vault backup via Obsidian.
 
@@ -95,11 +95,11 @@ Transform A.I.M. into a professional-grade, self-maintaining intelligence layer 
     - *Goal:* Provide perfect, free situational awareness if `/handoff` fails or the terminal crashes.
 - [ ] **The Single Pulse (`CURRENT_PULSE.md`):**
     - *Concept:* Eliminate timestamped continuity folder bloat.
-    - *Mechanism:* `aim handoff` and `aim pulse` will overwrite one single file (`continuity/CURRENT_PULSE.md`). Stop generating `REPORT_*.md` files.
+    - *Mechanism:* `aim-claude handoff` and `aim-claude pulse` will overwrite one single file (`continuity/CURRENT_PULSE.md`). Stop generating `REPORT_*.md` files.
 - [ ] **Dual-Injection Onboarding:**
     - *Mechanism:* Update `context_injector.py` to read *both* `CURRENT_PULSE.md` (for high-level strategic intent) and `FALLBACK_TAIL.md` (for exact tactical reality of the last 5 turns) and inject them at session start.
 - [ ] **Asynchronous Memory Refinement:**
-    - *Concept:* Relegate the "Scholastic Hierarchy" (Librarian/Chancellor/Dean) to a background data-processing pipeline triggered by `aim memory` or `aim clean`.
+    - *Concept:* Relegate the "Scholastic Hierarchy" (Librarian/Chancellor/Dean) to a background data-processing pipeline triggered by `aim-claude memory` or `aim-claude clean`.
     - *Mechanism:* This pipeline processes raw transcripts -> daily logs (`memory/YYYY-MM-DD.md`) -> memory proposals -> `core/MEMORY.md`, completely independently of the fast continuity system.
 
 ## Phase 19: Universal Sovereignty & MCP [COMPLETED]
@@ -108,8 +108,8 @@ Transform A.I.M. into a professional-grade, self-maintaining intelligence layer 
 - [x] **Sovereign Sync:** Implement compressed-chunk Git synchronization for sharing brains via GitHub without merge conflicts.
 - [x] **"Index-First" Retrieval Protocol:**
     - *Concept:* Transition from "Injection-First" to "Selection-First" memory access.
-    - *Mechanism:* Instead of searching the DB blindly, the agent is first provided with a surgical **Index of Keys** (Milestone titles, Phase names, File symbols) via `aim map`.
-    - *Workflow:* 1. List Index (`aim map`) -> 2. Select Relevant Keys -> 3. Surgical Recall (`aim search "Key"`).
+    - *Mechanism:* Instead of searching the DB blindly, the agent is first provided with a surgical **Index of Keys** (Milestone titles, Phase names, File symbols) via `aim-claude map`.
+    - *Workflow:* 1. List Index (`aim-claude map`) -> 2. Select Relevant Keys -> 3. Surgical Recall (`aim-claude search "Key"`).
     - *Goal:* Scale A.I.M. to massive ecosystem-level projects (10,000+ fragments) without ever hitting the context wall or bloating the first prompt.
 
 ## Phase 18: The Scholastic Memory Model [COMPLETED]
@@ -128,7 +128,7 @@ Transform A.I.M. into a professional-grade, self-maintaining intelligence layer 
 ## Phase 16: The RBO Prototype (End Game Architecture) [COMPLETED]
 - [x] **Project Singularity:** Transitioned from context-heavy to retrieval-native soul.
 - [x] **Invisible Infrastructure:** Radical simplification of workspace via Engram DB offloading.
-- [x] **The Pre-Born Brain:** Implemented automatic foundation indexing during `aim init`.
+- [x] **The Pre-Born Brain:** Implemented automatic foundation indexing during `aim-claude init`.
 - [x] **Pre-Compression Shield:** Hardened history archival against context window summarization.
 
-*Last Updated: 2026-03-21*
+*Last Updated: 2026-03-31*

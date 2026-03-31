@@ -31,8 +31,8 @@ A.I.M. processes information exactly like a human engineer:
 *   **Mechanism:** If Weekly Proposals pile up, Tier 4 synthesizes 4 Weekly Proposals into the ultimate, highest-level strategic summary.
 *   **Output:** Generates a definitive **Monthly Memory Proposal**.
 
-## The Execution (`aim commit`)
+## The Execution (`aim-claude commit`)
 The AI cannot modify its own soul. It places these proposals in `memory/proposals/` for the human operator. 
 
 **The beauty of the system is the "Rolling Proposal."** 
-You do not have to wait a month to update your memory. You can type `aim commit` at *any time* after 24 hours. The command simply grabs the *most recent, highest-tier proposal available* (whether it's a Daily, Weekly, or Monthly proposal), applies it to your `core/MEMORY.md`, and instantly deletes all underlying hourly/daily scaffolding.
+You do not have to wait a month to update your memory. You can type `aim-claude commit` at *any time* after 24 hours. The command simply grabs the *most recent, highest-tier proposal available* (whether it's a Daily, Weekly, or Monthly proposal), applies it to your `core/MEMORY.md`, and instantly deletes all underlying hourly/daily scaffolding.

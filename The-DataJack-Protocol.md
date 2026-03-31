@@ -12,7 +12,7 @@ This is a direct nod to the concept of the *Construct* training programs. Instea
 Once "jacked in," the AI instantly possesses flawless semantic recall of that subject matter.
 
 ```text
-> aim jack-in python314.engram
+> aim-claude jack-in python314.engram
 [1/2] Unpacking cartridge...
 [2/2] Downloading Math (Nomic Embeddings) into Subconscious...
 [SUCCESS] I know Kung Fu. (503 knowledge sessions injected in 3.1s)
@@ -28,16 +28,16 @@ An `.engram` file is simply a compressed (zipped) directory containing:
 ### Extracting a Cartridge (The Operator)
 If you spend an hour indexing the official React documentation into your local database, you can extract it to share with the community:
 ```bash
-aim exchange export "React 19 Docs" --out react19.engram
+aim-claude exchange export "React 19 Docs" --out react19.engram
 ```
 *Behind the scenes:* A.I.M. queries the database, isolates all fragments where the `source` matches the React docs, exports them to JSONL, and zips them into the cartridge.
 
 ### Jacking In (The Receiver)
 When another developer downloads your `react19.engram` file, they drop it into their workspace and run:
 ```bash
-aim exchange import react19.engram
+aim-claude exchange import react19.engram
 ```
-*(Or, if we want to be truly cinematic, we alias the command to `aim jack-in react19.engram`)*.
+*(Or, if we want to be truly cinematic, we alias the command to `aim-claude jack-in react19.engram`)*.
 
 *Behind the scenes:* 
 1. A.I.M. unzips the cartridge.

@@ -5,7 +5,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Version](https://img.shields.io/github/v/release/BrianV1981/aim)]()
-[![Platform](https://img.shields.io/badge/Platform-Gemini%20CLI-0088cc.svg)]()
+[![Platform](https://img.shields.io/badge/Platform-Claude%20Code-blueviolet.svg)]()
 [![CI/CD Status](https://img.shields.io/github/actions/workflow/status/BrianV1981/aim/test.yml?branch=main&label=tests&logo=github)](https://github.com/BrianV1981/aim/actions)
 [![Sponsor](https://img.shields.io/badge/Sponsor-Buy_Me_A_Coffee-FF813F?logo=buy-me-a-coffee)](https://buymeacoffee.com/BrianV1981)
 
@@ -22,7 +22,7 @@
 If you let an AI agent code autonomously, it is brilliant for the first 10 turns. By turn 50, its context window is overflowing, it forgets your architectural rules, it hallucinates file paths, and your repository degrades into unmaintainable spaghetti code.
 
 ## 🚀 The Solution: A Sovereign Exoskeleton
-A.I.M. wraps around your CLI agent (Gemini/Codex) and physically forces it to act like a disciplined Principal Engineer. It externalizes the agent's memory into a local SQLite database, automates its Git lifecycle, and prunes its thoughts while you sleep.
+A.I.M. wraps around your CLI agent (Claude Code) and physically forces it to act like a disciplined Principal Engineer. It externalizes the agent's memory into a local SQLite database, automates its Git lifecycle, and prunes its thoughts while you sleep.
 
 ---
 
@@ -54,15 +54,15 @@ The permanent architectural memory is stored in the **Engram DB**.
 
 ### 🔀 Modular Cognitive Routing (The Frankenstein Brain)
 A.I.M. allows you to stitch together different LLMs for different cognitive functions using the **Universal Hub (`aim tui`)**. You can route the 4 tiers of the subconscious to completely different API providers (Google, OpenAI, Anthropic, OpenRouter, or Local Ollama).
-*   **The Frontal Lobe:** Keep a flagship model (**Gemini 3.1 Pro** or **Claude 3.5**) as your main coding agent for maximum logic and reasoning.
-*   **The Muscle:** Offload the massive, tedious background tasks (like the Tier 2 Daily Distiller) to incredibly fast, cheap models like **Gemini Flash** or **Haiku**. 
+*   **The Frontal Lobe:** Keep a flagship model (**Claude Sonnet** or **Claude Opus**) as your main coding agent for maximum logic and reasoning.
+*   **The Muscle:** Offload the massive, tedious background tasks (like the Tier 2 Daily Distiller) to incredibly fast, cheap models like **Claude Haiku** or a local Ollama instance. 
 *   **The Free Offline Brain:** You can even route the background memory pipeline to a **Local Ollama (Llama-3)** instance running on your GPU. A.I.M. automatically injects **Explicit Guardrails** into local models to prevent hallucination, giving you flagship intelligence at the terminal with $0 API costs for background memory management.
 
 ### 🔌 The DataJack Protocol ("I Know Kung Fu")
 A.I.M. allows you to instantly share knowledge without burning CPU cycles on embeddings. You can package 10,000 pages of Python documentation into a single `.engram` cartridge. When another developer runs `aim jack-in python.engram`, it executes a secure, parameterized SQLite data insertion directly into their database. The agent wakes up 3 seconds later with flawless, pre-calculated semantic recall of the entire language. *(Zero embedding calls. One person pays the compute tax once — the entire community inherits perfect recall forever).*
 
 ```text
-> aim jack-in python314.engram
+> aim-claude jack-in python314.engram
 [1/2] Unpacking cartridge...
 [2/2] Downloading Math (Nomic Embeddings) into Subconscious...
 [SUCCESS] I know Kung Fu. (503 knowledge sessions injected in 3.1s)
@@ -70,26 +70,26 @@ A.I.M. allows you to instantly share knowledge without burning CPU cycles on emb
 
 ### 🐙 The GitOps Bridge
 A.I.M. refuses to let your AI create messy Git histories. It features a natively integrated, autonomous deployment suite:
-- **`aim bug "desc"`**: Uses the `gh` CLI to instantly generate a bug ticket, attaching the agent's crash stack trace.
-- **`aim fix <id>`**: Forces the AI into a clean, isolated branch (`fix/issue-x`) for strict TDD isolation.
-- **`aim push "msg"`**: Parses Conventional Commits (`Feature:`, `Fix:`), calculates SemVer version bumps, and auto-generates your `CHANGELOG.md`.
+- **`aim-claude bug "desc"`**: Uses the `gh` CLI to instantly generate a bug ticket, attaching the agent's crash stack trace.
+- **`aim-claude fix <id>`**: Forces the AI into a clean, isolated branch (`fix/issue-x`) for strict TDD isolation.
+- **`aim-claude push "msg"`**: Parses Conventional Commits (`Feature:`, `Fix:`), calculates SemVer version bumps, and auto-generates your `CHANGELOG.md`.
 
 ### 🛡️ The Context Collapse Shield & Subagent Bouncer
-When the Gemini CLI hits 50% capacity, it automatically summarizes your history to save context. This summarization is lossy and causes the agent to forget specific code paths. A.I.M. intercepts this lifecycle, running a pre-compression hook that extracts your raw JSON into a condensed "Signal Skeleton" (reducing token weight by up to 85%), ensuring the AI retains flawless tactical memory even after the CLI collapses its context window. Furthermore, if you spin up a temporary subagent, A.I.M.'s "Bouncer" script detects the `[EPHEMERAL]` tag and permanently bans the subagent's frantic noise from polluting your long-term database.
+When the Claude Code context grows large, it can lose track of specific code paths. A.I.M. intercepts this lifecycle via hooks (`context_injector.py`, `cognitive_mantra.py`, `failsafe_context_snapshot.py`), running pre- and post-tool hooks that extract signal into a condensed "Signal Skeleton" (reducing token weight by up to 85%), ensuring the AI retains flawless tactical memory. Furthermore, if you spin up a temporary subagent, A.I.M.'s "Bouncer" script detects the `[EPHEMERAL]` tag and permanently bans the subagent's frantic noise from polluting your long-term database.
 
 ### 🌐 Universal IDE Support (MCP)
-A.I.M. isn't locked to the terminal. The built-in **Model Context Protocol (MCP) Server** exposes the Engram DB to your IDE. You can natively query your project's historical memory directly inside **Cursor**, **VS Code**, or **Claude Desktop**.
+A.I.M. isn't locked to the terminal. The built-in **Model Context Protocol (MCP) Server** (`scripts/mcp_server_claude.py`) exposes the Engram DB to your IDE. You can natively query your project's historical memory directly inside **Cursor**, **VS Code**, or **Claude Desktop**. The MCP server is configured via `.mcp.json` at the workspace root.
 
 ---
 
 ## 🛠️ The Command Suite
-- `aim init` : Launch the dynamic setup wizard (Clean Sweep & Cognitive Guardrails).
-- `aim tui` : The Cockpit. Configure multi-provider LLM routing and safety guardrails.
-- `aim search` : Sub-millisecond Hybrid semantic/lexical search.
-- `aim jack-in` : Instantly download a `.engram` knowledge cartridge.
-- `aim status` : View project momentum and the current "Technical Edge."
-- `aim health` : Instant, zero-token diagnostic check of the brain pipeline.
-- `aim update` : Safe, one-command update to pull the latest A.I.M. code without losing your local memory.
+- `aim-claude init` : Launch the dynamic setup wizard (Clean Sweep & Cognitive Guardrails).
+- `aim-claude tui` : The Cockpit. Configure multi-provider LLM routing and safety guardrails.
+- `aim-claude search` : Sub-millisecond Hybrid semantic/lexical search.
+- `aim-claude jack-in` : Instantly download a `.engram` knowledge cartridge.
+- `aim-claude status` : View project momentum and the current "Technical Edge."
+- `aim-claude health` : Instant, zero-token diagnostic check of the brain pipeline.
+- `aim-claude update` : Safe, one-command update to pull the latest A.I.M. code without losing your local memory.
 
 ---
 
@@ -110,7 +110,7 @@ sudo snap remove curl
 sudo apt update && sudo apt install -y curl git python3-venv libfuse2t64 xdg-utils
 ```
 
-### 2. The AI Runtimes (Gemini & Ollama)
+### 2. The AI Runtimes (Claude Code & Ollama)
 Ensure Node.js v20+ is installed before pulling the CLI:
 ```bash
 # Install NVM and Node 20
@@ -119,8 +119,8 @@ source ~/.bashrc
 nvm install 20 && nvm use 20
 
 # Install the Primary Frontal Lobe
-npm install -g @google/gemini-cli
-gemini login  # CRITICAL: Authenticate before proceeding!
+npm install -g @anthropic-ai/claude-code
+claude  # CRITICAL: Authenticate before proceeding!
 
 # Install the Subconscious Engine (Ollama Embeddings)
 curl -fsSL https://ollama.com/install.sh | sh
@@ -130,11 +130,11 @@ ollama pull nomic-embed-text
 ### 3. Exoskeleton Bootstrap
 Clone the architecture and execute the Clean Sweep initialization:
 ```bash
-git clone https://github.com/BrianV1981/aim.git
-cd aim
+git clone https://github.com/BrianV1981/aim-claude.git
+cd aim-claude
 ./setup.sh
 source ~/.bashrc
-aim init
+aim-claude init
 ```
 
 ---
