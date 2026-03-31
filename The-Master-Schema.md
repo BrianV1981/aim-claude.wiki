@@ -18,8 +18,8 @@ This document is the definitive architectural map for the A.I.M. platform. It de
 
 ---
 
-## SECTION 2: THE ENGRAM DB (SUBCONSCIOUS)
-The core of A.I.M.'s memory lives in a local SQLite database (`archive/engram.db`). It uses a **Hybrid RAG** engine, blending dense Vector Embeddings (Cosine Similarity) with FTS5 Lexical matching (BM25) to provide flawless recall of abstract concepts and exact variable names.
+## SECTION 2: THE [[Layered Engram Architecture|Layered-Engram-Architecture]] (SUBCONSCIOUS)
+The core of A.I.M.'s memory lives in a local SQLite database (`archive/engram.db`). It uses a **[[Hybrid RAG (Semantic + Lexical)|Feature-Hybrid-RAG]]** engine, blending dense Vector Embeddings (Cosine Similarity) with FTS5 Lexical matching (BM25) to provide flawless recall of abstract concepts and exact variable names.
 
 ### 2.1 The Pre-Born Brain
 During initialization, A.I.M. indexes this Handbook and core project directives. This provides the agent with "Day Zero" technical knowledge.
@@ -32,7 +32,7 @@ Expertise is portable. A.I.M. can `export` its indexed knowledge into compressed
 
 ---
 
-## SECTION 3: THE CASCADING MEMORY ENGINE (CONSCIOUSNESS)
+## SECTION 3: [[The Cascading Memory Engine|Feature-Cascading-Memory]] (CONSCIOUSNESS)
 Memory is refined through a tiered, self-cleaning hierarchy to prevent knowledge decay and file bloat.
 
 ### 3.1 Tier 1: The Harvester (`hooks/tier1_hourly_summarizer.py`)
@@ -63,7 +63,7 @@ The beauty of the Cascading Sieve is that you do not have to wait a month to upd
 ### 4.1 The Safety Sentinel (`hooks/safety_sentinel.py`)
 - **Hardened Protection:** Intercepts destructive commands and performs a Level 2 AI intent audit. Uses `EXIT 2` to force blocks even in YOLO mode.
 
-### 4.2 The Obsidian Bridge (`scripts/obsidian_sync.py`)
+### 4.2 The [[Obsidian Bridge Architecture|Obsidian-Bridge-Architecture]] (`scripts/obsidian_sync.py`)
 - **Role:** Sovereign Mirror.
 - **Function:** Mirroring of Daily Logs, Core Memory, and **Raw JSON Transcripts** to an external vault for 100% recovery.
 
@@ -122,7 +122,7 @@ A.I.M. is designed to integrate seamlessly with your wider engineering ecosystem
 - **Command:** `aim-claude map`
 - **Function:** Instead of performing a blind, high-token search, A.I.M. can first pull a surgical "Knowledge Map" (a list of all indexed documents and session IDs). This allows the agent to see *what* is known before deciding *where* to search, scaling the architecture to massive ecosystem-level projects without hitting context limits.
 
-### 7.5 The Universal Skills Framework
+### 7.5 [[The Universal Skills Framework|Feature-Universal-Skills]]
 - **Role:** CLI-Agnostic Action Execution.
 - **Function:** The `skills/` directory allows the Operator to drop executable scripts (Python/Bash) alongside a `SKILL.md` manifest. The A.I.M. MCP server automatically registers these scripts as standardized tools, making them instantly available to any connected agent (Cursor, Claude Code) without requiring platform-specific adapter code.
 
@@ -161,7 +161,7 @@ Every functional change, bug fix, or new feature **MUST** be governed by the TDD
 
 ---
 
-## SECTION 10: GIT-OPS & SEMANTIC RELEASE (THE PUBLIC LEDGER)
+## SECTION 10: [[The GitOps Bridge|Feature-GitOps-Bridge]] & SEMANTIC RELEASE (THE PUBLIC LEDGER)
 
 A.I.M. enforces a strict, automated versioning system to maintain a pristine historical ledger of all modifications without requiring manual human tracking.
 

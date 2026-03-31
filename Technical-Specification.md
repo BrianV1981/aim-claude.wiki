@@ -3,7 +3,7 @@
 This document provides the literal, metaphor-free engineering specifications for the A.I.M. exoskeleton.
 
 ## 1. Database Schema (`engram.db`)
-The core memory layer is a local SQLite database utilizing parameterized queries to prevent SQL injection. It implements Hybrid Retrieval (Semantic Cosine Similarity + FTS5 BM25).
+The core memory layer is a local SQLite database utilizing parameterized queries to prevent SQL injection. It implements [[Hybrid RAG (Semantic + Lexical)|Feature-Hybrid-RAG]] (Semantic Cosine Similarity + FTS5 BM25).
 
 ### `sessions` Table
 Tracks ingestion sources and provides chronological metadata.
@@ -43,12 +43,12 @@ Compression ratios vary based on the ratio of "terminal noise" to "architectural
     *   *Result:* **4.30x Compression**
 *   **Conclusion:** The pipeline reliably achieves between a **4.3x and 8.5x reduction** in token weight depending on task verbosity, allowing secondary distillation models (e.g., Claude Haiku, Ollama) to process long-term memory for fractions of a cent.
 
-## 3. The DataJack Protocol (.engram files)
+## 3. [[The DataJack Protocol]] (.engram files)
 An `.engram` file is a standard ZIP archive containing:
 1.  `metadata.json`
 2.  `chunks/*.jsonl`
 
 **Security:** The `aim-claude jack-in` command does **not** execute raw SQL scripts. It safely parses the JSONL dictionaries and uses parameterized SQLite execution (`INSERT INTO fragments (session_id, type, content, timestamp, embedding) VALUES (?, ?, ?, ?, ?)`) to prevent supply-chain SQL injection attacks. An explicit operator confirmation is required before execution.
 
-## 4. Source Control & Branching
+## 4. Source Control & Branching ([[The GitOps Bridge|Feature-GitOps-Bridge]])
 A.I.M. uses Timestamped Archive Branching (`archive-<branch>-<datetime>`) instead of Git Tags during the Phase Protocol. This is a deliberate, non-standard design choice. AI CLI agents struggle to navigate detached HEAD states and `git reflog` recovery. Explicit archival branches provide safe, verifiable "Save States" that an AI can easily list, checkout, and restore from without breaking the local git tree.

@@ -6,7 +6,7 @@
 
 ---
 
-## 1. The Core Philosophy (Atomic Deployments)
+## 1. The Core Philosophy ([[Atomic Architecture|Atomic-Architecture]])
 A.I.M. enforces a **Continuous Release** methodology. AI agents are strictly forbidden from executing raw `git commit` or `git push` commands. 
 
 If an agent wants to change code, it must follow the 3-step DevOps lifecycle.

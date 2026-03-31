@@ -39,7 +39,7 @@ curl -fsSL https://ollama.com/install.sh | sh
 ollama pull nomic-embed-text
 ```
 
-**Obsidian (The Vault)**
+**[[Obsidian Bridge Architecture|Obsidian-Bridge-Architecture]] (The Vault)**
 1. Download the Obsidian `.AppImage` to your Home (`~`) folder from [obsidian.md](https://obsidian.md/).
 2. Grant execution permissions and launch:
 ```bash

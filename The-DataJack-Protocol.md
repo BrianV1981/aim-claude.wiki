@@ -5,11 +5,11 @@
 ---
 
 ## 1. The Core Philosophy ("I Know Kung Fu")
-While standard CLIs have "Skills" (which are executable actions/tools), A.I.M. features **The DataJack Protocol** (which is instant memory). 
+While standard CLIs have "[[The Universal Skills Framework|Skills]]" (which are executable actions/tools), A.I.M. features **The DataJack Protocol** (which is instant memory). 
 
 This is a direct nod to the concept of the *Construct* training programs. Instead of asking the AI to read 10,000 pages of Python documentation and waiting hours for it to generate vector embeddings, an operator can simply download a pre-compiled `.engram` cartridge. 
 
-Once "jacked in," the AI instantly possesses flawless semantic recall of that subject matter.
+Once "jacked in," the AI instantly possesses flawless [[Hybrid RAG (Semantic + Lexical)|semantic recall]] of that subject matter.
 
 ```text
 > aim-claude jack-in python314.engram
@@ -21,7 +21,7 @@ Once "jacked in," the AI instantly possesses flawless semantic recall of that su
 ## 2. The Mechanics of an `.engram` Cartridge
 An `.engram` file is simply a compressed (zipped) directory containing:
 1. **`metadata.json`:** Defines the contents (e.g., "Python 3.14 Standard Library", "Solana Smart Contract Security").
-2. **`chunks/*.jsonl`:** The Sovereign Sync files containing the raw text *and* the pre-calculated high-dimensional float arrays (Nomic Embeddings).
+2. **`chunks/*.jsonl`:** The Sovereign Sync files containing the raw text *and* the pre-calculated high-dimensional float arrays (Nomic Embeddings) stored in the [[Layered Engram Architecture|Engram DB]].
 
 ## 3. The Workflow
 

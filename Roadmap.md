@@ -14,7 +14,7 @@ Transform A.I.M. into a professional-grade, self-maintaining intelligence layer 
     - *The Buff Loop:* If the environment is completely green, it commands the AI to read `ROADMAP.md` and start the next phase.
 - [x] **Daemon TUI Controls:** Add a "Manage Autonomous Daemon" menu to `aim-claude tui` to allow the operator to set sleep intervals, toggle diagnostic checks, or kill the background process.
 
-## Phase 29: The Universal Skills Framework (MCP-Driven Actions) [COMPLETED]
+## Phase 29: [[The Universal Skills Framework|Feature-Universal-Skills]] (MCP-Driven Actions) [COMPLETED]
 - [x] **The Skills Directory:** Create a `skills/` folder where operators can drop executable Python/Bash scripts paired with a `SKILL.md` manifest.
 - [x] **MCP Tool Translation:** Update the `fastmcp` server (`scripts/mcp_server_claude.py`) to automatically read the `skills/` directory and expose every script as an official MCP Tool.
 - [x] **CLI-Agnostic Execution:** Because skills are routed through the standardized MCP protocol, Claude Code and other MCP-compatible agents will natively inherit the ability to trigger these custom actions without needing CLI-specific adapter code.
@@ -46,7 +46,7 @@ Transform A.I.M. into a professional-grade, self-maintaining intelligence layer 
 - [x] **Idiot-Proof Retrieval Instructions:** Explicitly document the `aim-claude search "query"` command in `CLAUDE.md`. Add the conditional directive: *"When a deep search is required, `aim-claude map` exists,"* preventing agents from spamming the map command for simple tasks.
 - [x] **Behavioral & Cognitive Guardrails:** Add interactive prompts during `aim-claude init` to set the agent's Execution Mode (Autonomous vs. Cautious) and Grammar/Conciseness level.
 - [x] **TUI Onboarding Updater:** Allow users to "Skip" the behavioral questions during init. If skipped, inject a note into `CLAUDE.md` directing them to run `aim-claude tui`. Add a new menu in `aim-claude tui` to dynamically update the Operator Profile and Behavioral Guardrails at any time without re-running `setup.sh`.
-- [x] **Hybrid Retrieval (Lexical + Semantic):** Upgrade `src/retriever.py` to support exact-match keyword search (FTS) alongside the existing Vector search, solving the "variable name lookup" weakness of pure semantic RAG.
+- [x] **[[Hybrid RAG (Semantic + Lexical)|Feature-Hybrid-RAG]] (Lexical + Semantic):** Upgrade `src/retriever.py` to support exact-match keyword search (FTS) alongside the existing Vector search, solving the "variable name lookup" weakness of pure semantic RAG.
 - [x] **Grok Profiling Integration:** Provide a direct hyperlink to X.com and an optimized Grok prompt during initialization. Save the resulting profile to `synapse/OPERATOR_PROFILE.md` so the personal context lives in the Engram DB, not the root prompt.
 
 ## Phase 24: The Contractor Protocol (Memory Isolation) [COMPLETED]
@@ -54,7 +54,7 @@ Transform A.I.M. into a professional-grade, self-maintaining intelligence layer 
 - [x] **The Contractor Tag:** Institute a programmatic `[EPHEMERAL]` tag or header logic for any subagent that is dispatched.
 - [x] **The Tier 1 Bouncer:** Update `tier1_hourly_summarizer.py` and `indexer.py` to parse incoming JSONs for the subagent tag. If found, the scripts skip the file, preventing contractor noise from polluting the `memory/hourly` logs and the `engram.db`.
 
-## Phase 23: The GitOps Bridge (Issue-Driven Architecture) [COMPLETED]
+## Phase 23: [[The GitOps Bridge|Feature-GitOps-Bridge]] (Issue-Driven Architecture) [COMPLETED]
 - [x] **Native Issue Tracking (`aim-claude bug`):** Integrate GitHub CLI (`gh`) to allow A.I.M. to automatically create highly-structured bug tickets directly from the terminal, attaching the `FALLBACK_TAIL.md` for zero-friction stack traces.
 - [x] **Branch-to-Issue Binding (`aim-claude fix <id>`):** Automate the TDD loop. A.I.M. checks out a specific fix branch and pulls the issue context into the active session.
 - [x] **Semantic Release Pipeline:** 
@@ -68,13 +68,13 @@ Transform A.I.M. into a professional-grade, self-maintaining intelligence layer 
     - *Context Injector:* Map the `SessionStart` logic to Codex's `UserPromptSubmit` hook to seamlessly inject the Two-Brain state (`CURRENT_PULSE.md` + `FALLBACK_TAIL.md`).
     - *Failsafe Snapshot:* Map the `AfterTool` logic to Codex's `agent-turn-complete` hook to continually write the Dead Man's Switch (`FALLBACK_TAIL.md`).
 - [x] **The Dual-Soul Repository:** Ship the standalone Codex repository with `AGENTS.md` and default fallback paths configured for `~/.codex/memories`.
-- [x] **The First Public DataJack Release:** Generate and release `python314.engram` as the first public DataJack cartridge to seed the ecosystem.
+- [x] **The First Public [[The DataJack Protocol]] Release:** Generate and release `python314.engram` as the first public DataJack cartridge to seed the ecosystem.
     - *Clean Shutdown:* Bind the Distiller (`aim-claude handoff`) to the `Stop` hook to automatically generate the `CURRENT_PULSE.md` on agent exit.
 - [x] **Log Parsing Engine:** Write a new parser for `extract_signal.py` that reads Codex's specific transcript format (e.g., `~/.codex/memories`) to extract the intent/thought skeleton.
 - [x] **Dynamic Soul Generation:** Update `aim-claude init` to generate an `AGENTS.md` (Codex) or `CLAUDE.md` (Claude Code) based on the user's environment.
 - [x] **Config Wiring:** Update `aim-claude init` to conditionally write A.I.M. hook mappings into the appropriate hooks config.
 
-## Phase 21: The Cascading Memory Engine (Self-Cleaning Distillation) [COMPLETED]
+## Phase 21: [[The Cascading Memory Engine|Feature-Cascading-Memory]] (Self-Cleaning Distillation) [COMPLETED]
 - [x] **The Significance Filter (Hourly):** Restore the 5-line delta logic to trigger the background extraction script automatically.
 - [x] **Literal Naming Schema:** Rename the Scholastic Hierarchy to literal functional names (e.g., `tier1_hourly_summarizer.py`, `tier2_daily_summarizer.py`, `tier4_memory_proposer.py`) to demystify the architecture.
 - [x] **Delta Pruning Prompts:** Rewrite the AI prompts for Tiers 2, 3, and 4 to actively compare incoming logs against `core/MEMORY.md`, identifying stale facts to remove and new facts to add.
@@ -84,7 +84,7 @@ Transform A.I.M. into a professional-grade, self-maintaining intelligence layer 
 - [x] **The Dual-Target Pulse (Obsidian Native):** 
     - *Concept:* Keep the AI's context lean while preserving a rich history for human visualization in Obsidian.
     - *Mechanism:* `aim-claude handoff` will generate two copies: a single `CURRENT_PULSE.md` for the AI, and a timestamped copy in `memory/pulses/` for Obsidian.
-    - *Formatting:* The AI will output Obsidian-native markdown, including YAML frontmatter, tags (e.g., `#bugfix`), and explicit wikilinks (e.g., `[[src/main.py]]`) to construct a visual graph.
+    - *Formatting:* The AI will output [[Obsidian Bridge Architecture|Obsidian-Bridge-Architecture]]-native markdown, including YAML frontmatter, tags (e.g., `#bugfix`), and explicit wikilinks (e.g., `[[src/main.py]]`) to construct a visual graph.
 - [x] **Obsidian Failsafe Sync:** Ensure the clean `.md` output of this cascading system is perfectly mapped for local vault backup via Obsidian.
 
 ## Phase 20: The "Two-Brain" Separation (Working vs. Durable Memory) [COMPLETED]

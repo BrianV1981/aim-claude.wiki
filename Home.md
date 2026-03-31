@@ -32,7 +32,7 @@ A.I.M. does not use a standard RAG pipeline. It models its architecture entirely
 ### 1. The Autonomic Nervous System (The Python Engine)
 Just like a human breathes without thinking, A.I.M. relies on invisible, autonomic Python scripts (`failsafe_context_snapshot.py`). These scripts silently index data, capture checkpoints, and scrub secrets in the background, requiring **zero context tokens** and zero conscious thought from the AI.
 
-### 2. The Conscious Mind (The Cascading Sieve)
+### 2. The Conscious Mind (The [[The Cascading Memory Engine|Feature-Cascading-Memory]] Sieve)
 Throughout the day, humans absorb massive amounts of noisy data. We naturally filter this noise before sleeping. A.I.M. replicates this using a 4-Tier "Rolling Proposal" hierarchy:
 
 | Tier | Title | Biological Equivalent |
@@ -45,20 +45,20 @@ Throughout the day, humans absorb massive amounts of noisy data. We naturally fi
 > ⏱️ **The Interval Dial & The Rolling Proposal:** You do not have to wait a month to update your memory. You can run `aim commit` at any time after 24 hours. A.I.M. will simply grab the highest-tier proposal currently available, apply it to the database, and permanently delete the underlying scaffolding.
 
 ### 3. The Subconscious (Hybrid RAG)
-The permanent architectural memory is stored in the **Engram DB**.
-**The "Photograph" Effect:** Human memory is flawed. If someone asks, "Do you remember that time?" (Semantic Search), you might genuinely draw a blank. But if they show you a specific photograph (Exact Keyword), your brain is jarred and the entire memory floods back. A.I.M. uses **Hybrid Retrieval**. It searches for abstract "vibes" using dense Vector Embeddings, but pairs that with **FTS5 Lexical Matching**. Hitting the database with an exact variable name (the photograph) instantly jars the AI's full context back to life.
+The permanent architectural memory is stored in the **[[Layered Engram Architecture|Layered-Engram-Architecture]]**.
+**The "Photograph" Effect:** Human memory is flawed. If someone asks, "Do you remember that time?" (Semantic Search), you might genuinely draw a blank. But if they show you a specific photograph (Exact Keyword), your brain is jarred and the entire memory floods back. A.I.M. uses **Hybrid Retrieval**. It searches for abstract "vibes" using dense Vector Embeddings, but pairs that with **[[Hybrid RAG (Semantic + Lexical)|Feature-Hybrid-RAG]] FTS5 Lexical Matching**. Hitting the database with an exact variable name (the photograph) instantly jars the AI's full context back to life.
 
 ---
 
 ## 🔥 Killer Features
 
 ### 🔀 Modular Cognitive Routing (The Frankenstein Brain)
-A.I.M. allows you to stitch together different LLMs for different cognitive functions using the **Universal Hub (`aim tui`)**. You can route the 4 tiers of the subconscious to completely different API providers (Google, OpenAI, Anthropic, OpenRouter, or Local Ollama).
+A.I.M. allows you to stitch together different LLMs for different cognitive functions using [[Cognitive Routing|Feature-Cognitive-Routing]] via the **Universal Hub (`aim tui`)**. You can route the 4 tiers of the subconscious to completely different API providers (Google, OpenAI, Anthropic, OpenRouter, or Local Ollama).
 *   **The Frontal Lobe:** Keep a flagship model (**Claude Sonnet** or **Claude Opus**) as your main coding agent for maximum logic and reasoning.
 *   **The Muscle:** Offload the massive, tedious background tasks (like the Tier 2 Daily Distiller) to incredibly fast, cheap models like **Claude Haiku** or a local Ollama instance. 
 *   **The Free Offline Brain:** You can even route the background memory pipeline to a **Local Ollama (Llama-3)** instance running on your GPU. A.I.M. automatically injects **Explicit Guardrails** into local models to prevent hallucination, giving you flagship intelligence at the terminal with $0 API costs for background memory management.
 
-### 🔌 The DataJack Protocol ("I Know Kung Fu")
+### 🔌 [[The DataJack Protocol]] ("I Know Kung Fu")
 A.I.M. allows you to instantly share knowledge without burning CPU cycles on embeddings. You can package 10,000 pages of Python documentation into a single `.engram` cartridge. When another developer runs `aim jack-in python.engram`, it executes a secure, parameterized SQLite data insertion directly into their database. The agent wakes up 3 seconds later with flawless, pre-calculated semantic recall of the entire language. *(Zero embedding calls. One person pays the compute tax once — the entire community inherits perfect recall forever).*
 
 ```text
@@ -68,7 +68,7 @@ A.I.M. allows you to instantly share knowledge without burning CPU cycles on emb
 [SUCCESS] I know Kung Fu. (503 knowledge sessions injected in 3.1s)
 ```
 
-### 🐙 The GitOps Bridge
+### 🐙 [[The GitOps Bridge|Feature-GitOps-Bridge]]
 A.I.M. refuses to let your AI create messy Git histories. It features a natively integrated, autonomous deployment suite:
 - **`aim-claude bug "desc"`**: Uses the `gh` CLI to instantly generate a bug ticket, attaching the agent's crash stack trace.
 - **`aim-claude fix <id>`**: Forces the AI into a clean, isolated branch (`fix/issue-x`) for strict TDD isolation.
@@ -93,7 +93,7 @@ A.I.M. isn't locked to the terminal. The built-in **Model Context Protocol (MCP)
 
 ---
 
-## 📖 The Master Schema
+## 📖 [[The Master Schema]]
 For a deep dive into the architecture, the 4-Tier distillation algorithms, and the Sovereign Sync protocols, read the official constitution:
 👉 **[The A.I.M. Technical Handbook](docs/A_I_M_HANDBOOK.md)**
 
