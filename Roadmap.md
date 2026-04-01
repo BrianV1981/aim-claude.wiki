@@ -96,8 +96,8 @@ Transform A.I.M. into a professional-grade, self-maintaining intelligence layer 
 - [ ] **The Single Pulse (`CURRENT_PULSE.md`):**
     - *Concept:* Eliminate timestamped continuity folder bloat.
     - *Mechanism:* `aim-claude handoff` and `aim-claude pulse` will overwrite one single file (`continuity/CURRENT_PULSE.md`). Stop generating `REPORT_*.md` files.
-- [ ] **Dual-Injection Onboarding:**
-    - *Mechanism:* Update `context_injector.py` to read *both* `CURRENT_PULSE.md` (for high-level strategic intent) and `FALLBACK_TAIL.md` (for exact tactical reality of the last 5 turns) and inject them at session start.
+- [x] **Full-Payload Session Onboarding (was: Dual-Injection Onboarding):**
+    - *Mechanism:* `context_injector.py` injects all five continuity fragments on the first tool call: `ANCHOR.md`, `CORE_MEMORY.md`, `CURRENT_PULSE.md`, `FALLBACK_TAIL.md`, and `ISSUE_TRACKER.md`. `sync_issue_tracker.py` auto-runs as step 0 of `aim_reincarnate.py` so the ticket ledger is always fresh at handoff. (Closes #61)
 - [ ] **Asynchronous Memory Refinement:**
     - *Concept:* Relegate the "Scholastic Hierarchy" (Librarian/Chancellor/Dean) to a background data-processing pipeline triggered by `aim-claude memory` or `aim-claude clean`.
     - *Mechanism:* This pipeline processes raw transcripts -> daily logs (`memory/YYYY-MM-DD.md`) -> memory proposals -> `core/MEMORY.md`, completely independently of the fast continuity system.

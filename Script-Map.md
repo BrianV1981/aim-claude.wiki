@@ -60,7 +60,7 @@ This document is the literal map of every internal script running the A.I.M. OS.
 *   **`run_test_init.py`**: Triggers a fast initialization process specifically for the test suite.
 *   **`scrape_github_issues.py`**: Parses the remote GitHub repo and downloads issue text into the local ledger.
 *   **`session_porter.py`**: Moves or merges isolated session transcripts between branches or agents.
-*   **`sync_issue_tracker.py`**: The local synchronization engine for `ISSUE_TRACKER.md`.
+*   **`sync_issue_tracker.py`**: The local synchronization engine for `continuity/ISSUE_TRACKER.md`. Pulls open GitHub issues via `gh` CLI and writes a Markdown ledger. Auto-triggered as step 0 of `aim_reincarnate.py` at end of session; can also be run manually via `aim-claude sync-issues`.
 *   **`telemetry_scrubber.py`**: Privacy filter. Scrubs API keys and IP addresses from logs before they are synced to the archive.
 *   **`total_reconstruction.py`**: *WARNING: Currently hijacked by an unrelated Arma 3 web scraper (See Ticket #187).*
 *   **`verify_order.py`**: Ensures the cascading memory logic ran sequentially (Tier 1 -> Tier 2 -> Tier 3).
@@ -72,7 +72,7 @@ This document is the literal map of every internal script running the A.I.M. OS.
 
 *   **`cognitive_mantra.py`**: The anti-drift watchdog. Periodically re-injects the operator's behavioral mandate to prevent model drift.
 *   **`failsafe_context_snapshot.py`**: The emergency snapshot hook. Captures a context checkpoint before potential overflows.
-*   **`context_injector.py`**: Injects dynamic context (e.g., current memory state) into the agent's prompt surface at session start.
+*   **`context_injector.py`**: JIT session onboarding hook (`PreToolUse`). Fires once on the first tool call of each Claude Code session and injects the full continuity payload: `ANCHOR.md`, `CORE_MEMORY.md`, `CURRENT_PULSE.md`, `FALLBACK_TAIL.md`, and `ISSUE_TRACKER.md`. Keyed by `session_id` so it never fires twice in the same session.
 
 ---
 

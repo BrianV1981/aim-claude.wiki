@@ -29,7 +29,20 @@ These prompts govern the refinement of raw data into Durable Truth.
 
 ---
 
-## 3. Executive Guardrails (Anti-Drift)
+## 3. Session Onboarding & Executive Guardrails
+
+### 3a. JIT Session Onboarding (Start of Session)
+`hooks/context_injector.py` fires on the **first tool call** of every new Claude Code session and injects the full continuity payload as `additionalContext`. Fires once per session (keyed by `session_id`).
+
+| Fragment | Source File | Purpose |
+| :--- | :--- | :--- |
+| **Memory Anchor** | `core/ANCHOR.md` | Immutable truths — operator identity, non-negotiable constraints |
+| **Core Memory** | `continuity/CORE_MEMORY.md` | Writable RAM — current project state and durable facts |
+| **Project Momentum** | `continuity/CURRENT_PULSE.md` | What was just finished, what is broken, what is next |
+| **Immediate Context** | `continuity/FALLBACK_TAIL.md` | Last 10 turns of the previous session in human-readable Markdown |
+| **Open Tickets** | `continuity/ISSUE_TRACKER.md` | Active GitHub issues — auto-synced at end of each session by `aim_reincarnate.py` |
+
+### 3b. Executive Guardrails (Anti-Drift)
 These prompts are injected *live* during a session to prevent behavioral degradation.
 
 | Hook | Script | Objective |
