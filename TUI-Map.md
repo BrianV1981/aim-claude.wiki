@@ -1,6 +1,6 @@
 # A.I.M. TUI Architecture Map
 
-The **Sovereign Cockpit (TUI)** is the central control plane for the A.I.M. OS. It allows the operator to configure the [[Cognitive Routing|Feature-Cognitive-Routing]], behavioral guardrails, and memory retention policies without manually editing JSON files.
+The **Sovereign Cockpit (TUI)** is the central control plane for the A.I.M. OS. It allows the operator to configure the [cognitive routing](Feature-Cognitive-Routing), behavioral guardrails, and memory retention policies without manually editing JSON files.
 
 The TUI is entirely executed via `scripts/aim_config.py`. Below is the technical mapping of every feature to its associated configuration file and system logic.
 
@@ -22,15 +22,15 @@ The TUI is entirely executed via `scripts/aim_config.py`. Below is the technical
   - `default_reasoning`: The primary brain for interactive tasks.
   - `tier1`: Tier 1: Harvester (`hooks/session_summarizer.py`)
   - `tier2`: Tier 2: Proposer (`src/memory_proposer.py`)
-  - `tier3`: Tier 3: Refiner
+  - `tier3`: Tier 3: Daily Refiner
   - `tier4`: Tier 4: Weekly Consolidator
-  - `tier5`: Tier 5: Archivist
+  - `tier5`: Tier 5: Monthly Archivist
 - **Associated Files:** `core/CONFIG.json`, `src/reasoning_utils.py`.
 
 ## 5. Manage MCP Server (IDE Integration)
 - **Logic:** Manages the FastMCP server for IDE integration (Cursor/VS Code).
-- **Execution:** Uses `subprocess` to launch `scripts/mcp_server_claude.py`. Configured via `.mcp.json`.
-- **Associated Files:** `scripts/mcp_server_claude.py`, `.mcp.json`, `skills/*`.
+- **Execution:** Uses `subprocess` to launch `src/mcp_server.py`.
+- **Associated Files:** `src/mcp_server.py`, `skills/*`.
 
 ## 6. Update Operator Profile & Behavior
 - **Logic:** Asks the user for both operator identity fields and behavioral guardrails.
@@ -38,38 +38,47 @@ The TUI is entirely executed via `scripts/aim_config.py`. Below is the technical
 - **Associated Files:** `CLAUDE.md`, `core/OPERATOR.md`, `core/OPERATOR_PROFILE.md`.
 
 ## 7. Update Obsidian Vault Path
-- **Logic:** Sets the absolute path to a local [[Obsidian Bridge Architecture|Obsidian-Bridge-Architecture]] Markdown vault.
+- **Logic:** Sets the absolute path to a local Obsidian Markdown vault for [the Decoupled Brain](The-Decoupled-Brain) bridge.
 - **Execution:** Writes the path to `["settings"]["obsidian_vault_path"]` in `core/CONFIG.json`. 
 
-## 8. Archive Retention
+## 8. Configure Cognitive Architecture
+- **Logic:** Toggles the operational mode of the background daemon (monolithic, frontline, or subconscious).
+- **Execution:** Writes the mode to `["settings"]["cognitive_mode"]` in `core/CONFIG.json`.
+
+## 9. Archive Retention
 - **Logic:** Configures how many days the system should keep raw JSON transcripts and old proposals.
 - **Execution:** Writes an integer to `["settings"]["archive_retention_days"]`.
 
-## 9. Auto-Memory Distillation
+## 10. Auto-Memory Distillation
 - **Logic:** Determines if the system should automatically condense its own memories without human intervention.
 - **Execution:** Writes the target tier (e.g., "tier5") to `["settings"]["auto_distill_tier"]`.
 
-## 10. Set Agent Persona (Specialty Mandate)
+## 11. Set Agent Persona (Specialty Mandate)
 - **Logic:** Injects a specialized mandate (e.g., Frontend Architect) into the top of the AI's system prompt.
 - **Associated Files:** `CLAUDE.md`.
 
-## 11. Configure Cognitive Mantra (Anti-Drift)
-- **Logic:** Configures the `cognitive_mantra.py` watchdog timer to prevent behavioral drift.
+## 12. Configure Cognitive Mantra (Anti-Drift)
+- **Logic:** Configures the `cognitive_mantra.py` watchdog timer to prevent behavioral drift during long autonomous runs.
 - **Associated Files:** `core/CONFIG.json`, `hooks/cognitive_mantra.py`.
 
-## 12. Configure Handoff Context Tail
+## 13. Configure Handoff Context Tail
 - **Logic:** Determines the maximum number of lines the Continuity Engine preserves during handoff.
 - **Special Case:** Setting to `0` enables **Full Session History** (no truncation).
 - **Associated Files:** `core/CONFIG.json`, `src/handoff_pulse_generator.py`.
 
-## 13. Configure [[Waterfall Memory Architecture|Waterfall-Memory-Architecture]]
+## 14. Configure Waterfall Pipeline
 - **Logic:** Manages the "Consume & Clean" memory refinement hierarchy.
 - **Sub-Options:**
     - **Tier Intervals:** Sets the wait-time (in Hours) for each of the 6 refinement tiers.
     - **Cleanup Mode:** Toggles between `ARCHIVE` (move files to archive) and `DELETE` (hard purge) for scaffolding files consumed by the pipeline.
 - **Associated Files:** `core/CONFIG.json`, `src/memory_utils.py`.
 
-## 14. [[Feature Reincarnation Gameplan|Feature-Reincarnation-Gameplan]]
+## 15. Reincarnation Protocol
 - **Logic:** Toggles the `auto_rebirth` feature.
-- **Execution:** If enabled, A.I.M. will automatically prompt for a Gameplan and spawn a fresh terminal session when context is full.
+- **Execution:** If enabled, A.I.M. will automatically spawn a fresh terminal session when the context limit is breached.
 - **Associated Files:** `core/CONFIG.json`, `scripts/aim_reincarnate.py`.
+
+## 16. BitTorrent Swarm Integration
+- **Logic:** Opts the agent into the decentralized P2P knowledge network (Phase 38).
+- **Execution:** Configures `swarm_enabled`, `max_download_speed`, `seeding_ratio`, and `rpc_port` inside `core/CONFIG.json` for the `aria2p` daemon.
+- **Associated Files:** `core/CONFIG.json`, `scripts/aim_torrent.py`.

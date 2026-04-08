@@ -1,4 +1,14 @@
-# Architecture: The Waterfall Memory Refinement Pipeline
+# [DEPRECATED] Waterfall Memory Architecture
+
+> ⚠️ **ARCHITECTURAL UPDATE:** The 5-Tier Waterfall Memory Pipeline described in this document has been officially deprecated. It has been replaced by the **Single-Shot Sovereign Memory Pipeline**. 
+>
+> A.I.M. now distills and updates `core/MEMORY.md` immediately at the end of every single session. Chronological timers (hourly, daily, weekly) caused "stranded states" and "Context Preemption" bugs, where an agent would wake up and read a `MEMORY.md` that was missing the last 12 hours of architectural progress because a timer hadn't expired. Single-Shot memory processing provides 100% Epistemic Certainty to incoming agents.
+>
+> *This page is preserved purely for historical context.*
+
+---
+
+*(The rest of the legacy content is preserved below)*
 
 ## 1. Intent: Precision vs. Noise
 The **Waterfall Memory Pipeline** is designed to solve the "Knowledge Drift" and "Token Burn" problems inherent in autonomous AI agents. 
@@ -9,7 +19,7 @@ Instead of an agent carrying its entire sprawling history into every turn, A.I.M
 
 ## 2. The 5-Stage Waterfall (Intervals)
 
-Refinement happens in logical waves. Each tier only fires once its specific "Wait Interval" has been met since its last execution. These intervals are fully adjustable via the `aim-claude tui` (see [[TUI Map|TUI-Map]], Option #13).
+Refinement happens in logical waves. Each tier only fires once its specific "Wait Interval" has been met since its last execution. These intervals are fully adjustable via the `aim-claude tui` (Option #13).
 
 | Tier | Name | Default Interval | Objective |
 | :--- | :--- | :--- | :--- |
@@ -40,9 +50,8 @@ A.I.M. treats "What happened" and "What we learned" as two different systems.
 ### 4.1 Durable Memory (The Exoskeleton)
 The 5-Tier pipeline described above is strictly for updating `core/MEMORY.md`. It uses an **ARC-only model** (Add/Remove/Contradict) to save tokens. Only the final commit operation performs a full rewrite of the memory file.
 
-### 4.2 Eternal Recall (The History Scribe)
-A separate process, `src/history_scribe.py`, runs in the background to preserve the full record of every session.
-*   **The 2000-Line Rule:** To prevent massive file bloat that chokes LLMs and editors, the Scribe automatically splits sessions into multiple parts if they exceed 2000 lines.
+### 4.2 Eternal Recall (Event-Driven Archiver)
+The [reincarnation](Reincarnation-Map) handoff pulse generator (`src/handoff_pulse_generator.py`) triggers upon completion of a session to mechanically preserve the full record of every session.
 *   **Searchable DB:** Cleaned Markdown sessions are indexed in `archive/history.db` and searchable via `aim-claude search-sessions`.
 
 ---

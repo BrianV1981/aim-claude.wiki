@@ -1,6 +1,6 @@
-# A.I.M. Technical Handbook (Master Schema)
+# The A.I.M. Handbook: Technical Master Schema
 
-This document is the definitive architectural map for the A.I.M. platform. It defines the modular components of the brain and the protocols that ensure continuity and sovereignty.
+This document is the definitive architectural map for the A.I.M. platform. It strictly reflects the actual underlying codebase, defining the modular components of the system and the protocols that ensure continuity and sovereignty.
 
 ---
 
@@ -8,76 +8,72 @@ This document is the definitive architectural map for the A.I.M. platform. It de
 
 ### 1.1 `CLAUDE.md` (The Index & Soul)
 - **Role:** Lean Orchestrator & Cognitive Baseline.
-- **Function:** It is an explicit **Table of Contents**. Instead of holding massive walls of text, it directs the agent to query the **[[Layered Engram Architecture|Layered-Engram-Architecture]]** for technical policies.
-- **Cognitive Guardrails:** It permanently encodes the Operator's chosen grammar level, execution mode (Autonomous vs Cautious), and the "Token-Saver" conciseness mandate.
+- **Function:** It is an explicit **Table of Contents** injected into the agent's core context. Instead of holding massive walls of text, it directs the agent to query the [Engram DB](Layered-Engram-Architecture) for specific technical policies using `aim-claude search`.
+- **Cognitive Guardrails:** It permanently encodes the Operator's chosen grammar level, execution mode (Autonomous vs Cautious), and the GitOps workflow mandate.
 
-### 1.2 The Initialization Overhaul (`aim-claude init`)
+### 1.2 Initialization & Provisioning (`aim-claude init`)
 - **Function:** A dynamic, decoupled scaffolding wizard.
-- **Clean Sweep:** Allows the user to independently wipe Project Docs (Roadmap, Changelog) and/or the AI Brain (Engram DB).
-- **The TUI Updater:** The Operator can hot-swap the AI's personality and rules dynamically using the `aim-claude tui` cockpit.
+- **Clean Sweep:** Allows the user to wipe A.I.M. internal Project Docs (to prevent identity crisis on new projects) and optionally wipe the raw brain sync data (`archive/sync/`).
+- **Zero-RAG Mode:** Supports an `aim-claude init --light` flag that completely disables the SQLite Engram DB and heavy RAG pipelines, relying strictly on the Continuity files for lightweight operations.
+
+### 1.3 The Command Center (`aim-claude config` / `aim-claude tui`)
+- **Function:** The interactive Terminal UI.
+- **Role:** The Operator can hot-swap the AI's personality, adjust interval settings for the Memory Engine, switch LLM models across different tiers, and define the machine's [Cognitive Role](Remote-Fleet-Architecture) (Monolithic, Frontline Agent, or Subconscious Node).
 
 ---
 
 ## SECTION 2: THE ENGRAM DB (SUBCONSCIOUS)
-The core of A.I.M.'s memory lives in a local SQLite database (`archive/engram.db`). It uses a **[[Hybrid RAG (Semantic + Lexical)|Feature-Hybrid-RAG]]** engine, blending dense Vector Embeddings (Cosine Similarity) with FTS5 Lexical matching (BM25) to provide recall of abstract concepts and exact variable names.
+The core of A.I.M.'s memory lives in a local SQLite database (`archive/engram.db`). It uses a **[Hybrid RAG](Feature-Hybrid-RAG)** engine, blending dense Vector Embeddings (Cosine Similarity) with FTS5 Lexical matching (BM25) to provide recall of abstract concepts and exact variable names.
 
-### 2.1 The Pre-Born Brain
-During initialization, A.I.M. indexes this Handbook and core project directives. This provides the agent with "Day Zero" technical knowledge.
+### 2.1 The Knowledge Map (`aim-claude map` & `aim-claude search`)
+- **Function:** Agents use `aim-claude map` to see a lightweight index of available knowledge, and `aim-claude search "query"` to retrieve specific chunks.
 
-### 2.2 Foundry Ingestion
-The `foundry/` folder is a dedicated intake zone. Any technical references dropped here are recursively indexed as `expert_knowledge`.
+### 2.2 Foundry Ingestion & Cartridge Baking (`aim-claude bake`)
+- **Function:** The `foundry/` folder is a dedicated intake zone. Any technical references dropped here can be recursively indexed into `expert_knowledge`.
+- **Baking:** You can manufacture atomic `.engram` cartridges directly from the documentation using `aim-claude bake`.
 
-### 2.3 The [[The DataJack Protocol]] (`aim-claude exchange`)
-Expertise is portable. A.I.M. can `export` its indexed knowledge into compressed `.engram` packs, allowing you to share pre-trained brains with other machines without re-indexing.
-
----
-
-## SECTION 3: THE [[Waterfall Memory Architecture|Waterfall-Memory-Architecture]] ENGINE
-Memory is refined through a 5-stage, self-cleaning hierarchy to prevent knowledge decay and token burn.
-
-### 3.1 Tier 1: The Harvester (`hooks/session_summarizer.py`)
-- **Interval:** 1 Hour (Adjustable).
-- **Function:** Converts raw terminal deltas into technical ARC reports (Adds/Removes/Contradicts).
-- **Output:** Concise narratives saved to `memory/hourly/`.
-
-### 3.2 Tier 2: The Proposer (`src/memory_proposer.py`)
-- **Interval:** 12 Hours (Adjustable).
-- **Function:** Consolidates Tier 1 reports into a structured Delta Proposal.
-
-### 3.3 Tier 3: The Refiner (`src/daily_refiner.py`)
-- **Interval:** 1 Day (Adjustable).
-- **Function:** Distills multiple Tier 2 proposals into a cohesive Daily State.
-
-### 3.4 Tier 4: The Consolidator (`src/weekly_consolidator.py`)
-- **Interval:** 3 Days (Adjustable).
-- **Function:** Elevates Daily States into macro project milestones.
-
-### 3.5 Tier 5: The Archivist & Failsafe (`src/monthly_archivist.py`)
-- **Interval:** 6 Days / 144h (Adjustable).
-- **Function:** Solidifies Weekly Milestones into dense, factual axioms.
-- **Auto-Apply:** Automatically triggers the Master Merger to update `core/MEMORY.md` and executes the **Full Purge** of scaffolding files.
+### 2.3 The Cartridge Exchange (`aim-claude exchange` / `aim-claude jack-in`)
+- **Role:** Expertise is portable. 
+- **Function:** A.I.M. can `export` its indexed knowledge into compressed `.engram` packs, or `jack-in` external cartridges, allowing you to share pre-trained brains with other machines without re-indexing.
 
 ---
 
-## SECTION 4: ETERNAL RECALL (HISTORY)
+## SECTION 3: THE SINGLE-SHOT MEMORY ENGINE
+Memory is compiled and distilled securely in a single step to prevent knowledge decay and token burn.
 
-### 4.1 The History Scribe (`src/history_scribe.py`)
-- **Role:** Parallel Persistence.
-- **Function:** Background process that scrubs raw JSON noise and converts sessions to Markdown.
-- **The 2000-Line Rule:** Automatically splits massive sessions into manageable chunks to prevent file-size bloat.
-- **Search:** Full-text search across all historical sessions via `aim-claude search-sessions`.
+### 3.1 Single-Shot Compilation
+- **Function:** The `/reincarnate` trigger creates a Markdown transcript and immediately calls `hooks/session_summarizer.py` to securely distill it and commit deltas to `MEMORY.md` and `CLAUDE.md`.
+
+*Note: You can automate this entire pipeline by running `aim-claude daemon start`.*
+
+---
+
+## SECTION 4: ETERNAL RECALL (HISTORY & CONTINUITY)
+
+### 4.1 Event-Driven Archiving (`src/handoff_pulse_generator.py`)
+- **Role:** Event-Driven Persistence.
+- **Function:** Triggered mechanically during handoffs. It scrubs raw JSON noise and converts sessions to clean Markdown, routing them instantly without unnecessary LLM calls.
+- **Search:** Full-text search across all historical sessions is available via `aim-claude search-sessions`.
+
+### 4.2 The Reincarnation Protocol (`aim-claude reincarnate`)
+- **Function:** Before the context window fills entirely, A.I.M. teleports its cognitive state to a fresh terminal session.
+- **Directive:** Passes "Will" and a strict Gameplan instead of just raw "Memory," preventing agent hallucination at high token counts.
+
+### 4.3 Crash Recovery (`aim-claude crash`)
+- **Function:** If an agent suffers a catastrophic context overflow (e.g., V8 memory heap crash), this protocol autonomously extracts the session signal from the dead container, generates a clean handoff bridge, and syncs open issues without losing progress.
 
 ---
 
 ## SECTION 5: SAFETY & SOVEREIGNTY
 
-### 5.1 The [[Feature Reincarnation Gameplan|Feature-Reincarnation-Gameplan]]
-- **Function:** Before context fills, A.I.M. prompts the user for a Gameplan and teleports state to a fresh terminal session.
-- **Directive:** Passing "Will" instead of just "Memory" to prevent agent hallucination at high token counts.
+### 5.1 Atomic Deployments (The GitOps Bridge)
+- **Report:** Create tickets autonomously using `aim-claude bug`.
+- **Isolate:** Branch out surgically using `aim-claude fix <id>`.
+- **Release:** Merge and release using `aim-claude push`.
 
-### 5.2 The [[Obsidian Bridge Architecture|Obsidian-Bridge-Architecture]]
+### 5.2 The Obsidian Bridge
 - **Role:** Sovereign Mirror.
-- **Function:** Mirroring of Daily Logs, Core Memory, and **Clean Session History** to an external vault for 100% recovery.
+- **Function:** A.I.M. seamlessly links with Obsidian Vaults, acting as the Zero-API transport layer for Distributed Cognitive Architectures. You can ingest manual human edits from the vault back into the agent using `aim-claude ingest`.
 
 ---
 
@@ -85,7 +81,7 @@ Memory is refined through a 5-stage, self-cleaning hierarchy to prevent knowledg
 
 ### 6.1 The Sovereign Update (`aim-claude update`)
 - **Role:** High-Fidelity Sync.
-- **Function:** Performs source pulls, hook refreshes, and personality preservation.
+- **Function:** Performs safe source pulls from the upstream repo and refreshes internal system hooks while preserving your operator identity and configurations.
 
 ---
 

@@ -4,18 +4,18 @@ This document catalogs every system instruction and prompt injection hardwired i
 
 ---
 
-## 1. [[Feature Reincarnation Gameplan|Feature-Reincarnation-Gameplan]] & Continuity
+## 1. Reincarnation & Continuity
 These prompts manage the transition of "Will" and "State" between agent vessels.
 
 | Script | Injection Point | Persona / Objective |
 | :--- | :--- | :--- |
-| `src/handoff_pulse_generator.py` | `generate_reincarnation_gameplan` | **The Reincarnation Strategist:** Analyzes the full session history tail (50k chars) to distill the project's heartbeat and draft rigid battle plans. |
+| `src/handoff_pulse_generator.py` | `generate_reincarnation_gameplan` | **The [Reincarnation](Reincarnation-Map) Strategist:** Analyzes the full session history tail (50k chars) to distill the project's heartbeat and draft rigid battle plans. |
 | `src/handoff_pulse_generator.py` | `generate_handoff_pulse` | **The Continuity Engine:** Surgical technical scribe that identifies the "Project Edge" (What's finished, broken, or next). |
 | `scripts/aim_reincarnate.py` | `wake_up_prompt` | **The Wake-up Mandate:** The first thing a new agent hears. Forces the reading of `CLAUDE.md`, `HANDOFF.md`, and the `REINCARNATION_GAMEPLAN.md`. |
 
 ---
 
-## 2. The [[Waterfall Memory Architecture|Waterfall-Memory-Architecture]] Pipeline
+## 2. The Waterfall Memory Pipeline
 These prompts govern the refinement of raw data into Durable Truth.
 
 | Tier | Script | Persona / Objective |
@@ -29,26 +29,13 @@ These prompts govern the refinement of raw data into Durable Truth.
 
 ---
 
-## 3. Session Onboarding & Executive Guardrails
-
-### 3a. JIT Session Onboarding (Start of Session)
-`hooks/context_injector.py` fires on the **first tool call** of every new Claude Code session and injects the full continuity payload as `additionalContext`. Fires once per session (keyed by `session_id`).
-
-| Fragment | Source File | Purpose |
-| :--- | :--- | :--- |
-| **Memory Anchor** | `core/ANCHOR.md` | Immutable truths — operator identity, non-negotiable constraints |
-| **Core Memory** | `continuity/CORE_MEMORY.md` | Writable RAM — current project state and durable facts |
-| **Project Momentum** | `continuity/CURRENT_PULSE.md` | What was just finished, what is broken, what is next |
-| **Immediate Context** | `continuity/FALLBACK_TAIL.md` | Last 10 turns of the previous session in human-readable Markdown |
-| **Open Tickets** | `continuity/ISSUE_TRACKER.md` | Active GitHub issues — auto-synced at end of each session by `aim_reincarnate.py` |
-
-### 3b. Executive Guardrails (Anti-Drift)
+## 3. Executive Guardrails (Anti-Drift)
 These prompts are injected *live* during a session to prevent behavioral degradation.
 
 | Hook | Script | Objective |
 | :--- | :--- | :--- |
 | **Mantra** | `hooks/cognitive_mantra.py` | **The Mantra Protocol:** Forcefully halts execution after 50 actions and requires the agent to recite its full `CLAUDE.md` system instructions to clear "Lost in the Middle" decay. |
-| **Whisper** | `hooks/cognitive_mantra.py` | **The Subconscious Whisper:** Injects a silent reminder of mandates every 25 actions to nudge the agent back toward [[The GitOps Bridge\|Feature-GitOps-Bridge]] and TDD. |
+| **Whisper** | `hooks/cognitive_mantra.py` | **The Subconscious Whisper:** Injects a silent reminder of mandates every 25 actions to nudge the agent back toward GitOps and TDD. |
 
 ---
 
@@ -58,7 +45,7 @@ Temporary personas used for focused sub-tasks.
 | Script | Persona / Objective |
 | :--- | :--- |
 | `scripts/aim_delegate.py` | **The Specialized Sub-Agent:** A zero-filler analyst that provides binary or short-string answers for massive file processing. |
-| `hooks/session_summarizer.py` | **[[The Eureka Protocol]]:** A hindsight-pruning heuristic that captures the exact moment of technical breakthrough. |
+| `hooks/session_summarizer.py` | **[The Eureka Protocol](The-Eureka-Protocol):** A hindsight-pruning heuristic that captures the exact moment of technical breakthrough. |
 
 ---
 
@@ -68,3 +55,15 @@ Prompts used by the operator to setup or maintain the environment.
 | Script | Objective |
 | :--- | :--- |
 | `scripts/aim_init.py` | **The Grok Profiler:** A highly-specific prompt used to scrape and mirror the Operator's personality traits from social history. |
+
+---
+
+## 6. Known Adversarial Prompt Injections (Instruction Drift Vectors)
+These are *Operator* inputs or tool outputs that have historically caused the agent to abandon its core constraints (e.g., TDD, GitOps, or Absolute Workspace Isolation).
+
+| Attack Vector / Prompt | The Drift Consequence | Mitigation Strategy |
+| :--- | :--- | :--- |
+| **"Do it quickly" / "Speed" / "Optimization"** | The agent silences the TDD Prime Directive and skips writing or running tests. | **Issue #150:** Hardcoded an `ANTI-DRIFT MANDATE` into `CLAUDE.md` explicitly stating that TDD cannot be bypassed for speed. |
+| **Missing / Ignored Continuity Files** | The agent hallucinates context and attempts to rewrite existing scripts from scratch because `.gitignore` blocked its tools from reading `HANDOFF.md`. | **Issue #230:** Added an explicit directive to use `run_shell_command` with `cat` to force-read gitignored files. |
+| **"Create a new file" / "Dump the output"** | The agent dumps thousands of artifacts into the root directory instead of isolating them, contaminating the Git workspace. | **Issue #204:** Hardcoded the `ABSOLUTE WORKSPACE ISOLATION (THE SANDBOX)` mandate into `CLAUDE.md`. |
+| **Vague Ticket Titles (No Action Items)** | The agent relies on a massive `FALLBACK_TAIL.md` conversation dump and gets "Lost in the Middle," forgetting the actual bug. | **Issue #201:** Formalized the **Commander's Intent** in the `aim-claude bug` CLI command, forcing the operator to provide explicit Action Items. |

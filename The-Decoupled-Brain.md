@@ -1,16 +1,16 @@
 # The Decoupled Brain & Obsidian Transport Layer
 
-> **STATUS: CONCEPTUAL ARCHITECTURE (PHASE 33)**
+> ⚠️ **STATUS: CONCEPTUAL ARCHITECTURE (PHASE 33)**
 > *This document outlines the architectural pivot from a monolithic local agent to a distributed cognitive system utilizing Obsidian as a zero-API transport layer.*
 
 ## The Monolithic Bottleneck
 
-Currently, A.I.M. is a **monolithic architecture**. The "Hands" (the active coding agent manipulating the terminal) and the "Brain" (the [[Waterfall Memory Architecture|Waterfall-Memory-Architecture]]) run on the exact same machine, within the same event loops, and draw from the same API quotas and rate limits.
+Currently, A.I.M. is a **monolithic architecture**. The "Hands" (the active coding agent manipulating the terminal) and the "Brain" (the 5-Tier Memory Refinement Pipeline) run on the exact same machine, within the same event loops, and draw from the same API quotas and rate limits.
 
 This creates several fatal bottlenecks:
 1. **API Exhaustion:** If the background Scribe attempts to summarize 50 turns of history, it can trigger a `MODEL_CAPACITY_EXHAUSTED` (429) rate limit, instantly paralyzing the active coding agent in the primary terminal.
 2. **Compute Contention:** Running heavy vector embedding models or complex summarization prompts drains local GPU/CPU resources, slowing down the active development environment.
-3. **The Cleanup Problem:** The active RAG database (`engram.db`, see [[Layered Engram Architecture|Layered-Engram-Architecture]]) suffers from "ghost context" because deleting specific concepts from a compiled vector database is incredibly difficult without wiping the entire table.
+3. **The Cleanup Problem:** The active RAG database (`engram.db`) suffers from "ghost context" because deleting specific concepts from a compiled vector database is incredibly difficult without wiping the entire table.
 
 ## The Paradigm Shift: Decoupling Control & Data
 
@@ -27,12 +27,21 @@ Building a custom REST API, WebSocket server, or managing firewall rules and SSL
 
 Rather than building a custom networking layer, A.I.M. will use **Obsidian Sync** (or an automated Git backend) as a secure, "Zero-API" transport layer.
 
+### The Great Transport Debate: GitHub vs. Obsidian
+While a private GitHub repository *could* theoretically serve as a transport bridge between machines, it violates A.I.M.'s sovereign philosophy for handling raw memory.
+
+1. **The Security Vector (E2EE):** GitHub requires trusting Microsoft's cloud with raw, unredacted thought streams. Every hallucination or accidental API key slip-up becomes version-controlled on a remote server. Obsidian Sync (and alternatives like Syncthing) uses strict, military-grade **End-to-End Encryption (E2EE)**. The transport layer remains mathematically blind to the data.
+2. **The Commits of Chaos:** Git is designed for immutable version history. A continuous memory pipeline generates thousands of micro-updates (tweaking deltas, rebuilding indexes). A Git bridge would pollute the history with automated bot spam. Obsidian treats files as fluid state; it silently overrides the FTS5 index without generating noise.
+3. **The Sovereign Mirror:** Obsidian provides a native Graph View. By using it as the transport layer, the Operator gains a beautiful, interactive Graphical User Interface (GUI) to explore and surgically edit the agent's subconscious in real-time.
+
+*Git is for deploying Code. Obsidian is for syncing Cognitive State.*
+
 By structuring the A.I.M. memory system to output strictly as flat `.md` files, we gain the ability to use third-party folder-syncing tools to pass data between the physical machines.
 
 ### The Cross-Machine Workflow:
 
 1. **The Hands (Machine A):** 
-   The developer finishes a coding session. The `aim-claude` CLI dumps the raw `session.json` chat log and a skeletal `.md` trace into a designated folder inside an [[Obsidian Bridge Architecture|Obsidian-Bridge-Architecture]] Vault (e.g., `Vault/AIM_Inbox/`).
+   The developer finishes a coding session. The A.I.M. CLI dumps the raw `session.json` chat log and a skeletal `.md` trace into a designated folder inside an Obsidian Vault (e.g., `Vault/AIM_Inbox/`).
 
 2. **The Transport:** 
    Obsidian Sync (or a background Git hook) automatically encrypts the new files, pushes them to the cloud, and syncs them down to the secondary machine.
@@ -47,7 +56,7 @@ By structuring the A.I.M. memory system to output strictly as flat `.md` files, 
    Obsidian Sync automatically pushes the newly generated `.engrams/` and updated `MEMORY.md` back to the developer's primary coding machine.
 
 6. **The Rebuild:** 
-   When the coding agent wakes up on Machine A, it runs `aim-claude index`. This command drops the local `engram.db` tables and instantly rebuilds the vector database from the fresh `.md` files in `.engrams/`.
+   When the coding agent wakes up on Machine A, it runs `aim-claude ingest`. This command pulls the modified `.md` files from the vault and automatically triggers `bootstrap_brain.py` to instantly rebuild the vector database from the fresh `.md` files.
 
 ### Why this architecture wins:
 * **Zero Custom Networking:** No open ports, no complex API routing, no auth tokens to manage between devices.

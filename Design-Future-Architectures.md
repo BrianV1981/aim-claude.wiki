@@ -50,7 +50,7 @@ We must balance the need for absolute historical truth against the need for a le
 **Goal:** Prevent maintaining separate Git repositories for different CLI platforms while ensuring the agent environment is perfectly tuned to the specific CLI architecture.
 
 ### 2.1 The Problem
-Different CLI platforms use different hook models: Claude Code (current primary implementation) uses its own hooks model (`cognitive_mantra.py`, `failsafe_context_snapshot.py`, `context_injector.py`), while planned future targets — Gemini CLI and Codex CLI — use different hook architectures (e.g., Gemini CLI's real-time streaming `AfterTool` hooks). Maintaining a branch or a completely separate repository just to handle these "Edge Adapters" creates massive code duplication and maintenance debt.
+Different CLI platforms use different hook models: Claude Code (current primary implementation) uses its own hooks model (`cognitive_mantra.py`, `failsafe_context_snapshot.py`, `context_injector.py`), while planned future targets — Claude Code and Codex CLI — use different hook architectures (e.g., Claude Code's real-time streaming `AfterTool` hooks). Maintaining a branch or a completely separate repository just to handle these "Edge Adapters" creates massive code duplication and maintenance debt.
 
 ### 2.2 The Proposed Solution: Dynamic Provisioning
 Instead of shipping *both* sets of instructions/hooks natively, we build one Universal Repository that acts as a chameleon. 
@@ -59,13 +59,13 @@ Instead of shipping *both* sets of instructions/hooks natively, we build one Uni
    When the user runs `setup.sh` or `aim-claude init`, the installer explicitly asks:
    > *"Select your AOS environment:"*
    > *1. Claude Code (Current — hooks in `hooks/`, config in `CLAUDE.md`)*
-   > *2. Gemini CLI (Planned — real-time streaming hooks, config in `GEMINI.md`)*
+   > *2. Claude Code (Planned — real-time streaming hooks, config in `CLAUDE.md`)*
    > *3. Codex CLI (Planned — batch hooks, config in `AGENTS.md`)*
 
 2. **The Environment Build:**
    Based on the selection, `aim_init.py` acts as a package manager:
    - **If Claude Code:** It generates `CLAUDE.md`, installs the `hooks/` Python scripts (`cognitive_mantra.py`, `failsafe_context_snapshot.py`, `context_injector.py`), and wires `~/.claude/settings.json`.
-   - **If Gemini CLI:** It generates `GEMINI.md`, installs the `hooks_gemini/` Python scripts, and wires the Gemini CLI hook config.
+   - **If Claude Code:** It generates `CLAUDE.md`, installs the `hooks_gemini/` Python scripts, and wires the Claude Code hook config.
    - **If Codex:** It generates `AGENTS.md`, installs the `hooks_codex/` Python scripts, and wires `~/.codex/hooks.json`.
 
 3. **The Cleanup:**

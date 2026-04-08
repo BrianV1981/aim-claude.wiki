@@ -26,7 +26,7 @@ Transform A.I.M. into a professional-grade, self-maintaining intelligence layer 
 - [x] **The Monthly Default:** Turn T4 (Monthly) Auto-Commit ON by default. This guarantees that even if the operator ignores the memory pipeline, the agent acts as a living organism, slowly and methodically evolving its fundamental `MEMORY.md` over time.
 
 ## Phase 27: CLI Agnosticism Expansion (The Big 3) [COMPLETED]
-- [x] **Claude Code Integration:** Migrated A.I.M.'s hook and transcription lifecycle to the Anthropic Claude Code CLI. Hooks (`cognitive_mantra.py`, `failsafe_context_snapshot.py`, `context_injector.py`) are registered in `.claude/settings.json`. MCP server moved to `scripts/mcp_server_claude.py`. Root config renamed from `GEMINI.md` to `CLAUDE.md`.
+- [x] **Claude Code Integration:** Migrated A.I.M.'s hook and transcription lifecycle to the Anthropic Claude Code CLI. Hooks (`cognitive_mantra.py`, `failsafe_context_snapshot.py`, `context_injector.py`) are registered in `.claude/settings.json`. MCP server moved to `scripts/mcp_server_claude.py`. Root config renamed from `CLAUDE.md` to `CLAUDE.md`.
 - [IN PROGRESS] **Codex Hardening:** Finalize the Codex JSONL parsing logic to ensure `extract_signal.py` perfectly handles Codex's native `agent-turn-complete` history.
 - [ ] **Ollama CLI Routing:** Build a lightweight interceptor for the standard Ollama CLI to allow offline-only hackers to utilize the Engram DB.
 
@@ -63,7 +63,7 @@ Transform A.I.M. into a professional-grade, self-maintaining intelligence layer 
     - *Goal:* Turn GitHub Issues and the `CHANGELOG.md` into the formal, public System of Record for the exoskeleton's evolution.
 
 ## Phase 22: CLI Agnosticism (The Codex Port) [COMPLETED]
-- [x] **The Universal Adapter Layer:** Refactor A.I.M. to be fully agnostic of the underlying CLI (Gemini CLI vs. Codex CLI).
+- [x] **The Universal Adapter Layer:** Refactor A.I.M. to be fully agnostic of the underlying CLI (Claude Code vs. Codex CLI).
 - [x] **Native Hook Translation:** 
     - *Context Injector:* Map the `SessionStart` logic to Codex's `UserPromptSubmit` hook to seamlessly inject the Two-Brain state (`CURRENT_PULSE.md` + `FALLBACK_TAIL.md`).
     - *Failsafe Snapshot:* Map the `AfterTool` logic to Codex's `agent-turn-complete` hook to continually write the Dead Man's Switch (`FALLBACK_TAIL.md`).

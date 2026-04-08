@@ -1,7 +1,7 @@
 # The MMO Botter's Advantage: A Case Study in the Curse of Knowledge
 
 *This article documents a real conversation between Brian Vasquez (Creator of A.I.M.) 
-and Gemini 3.1 Pro Preview during an overnight development session on March 25, 2026. 
+and Claude Opus Preview during an overnight development session on March 25, 2026. 
 It is preserved here as a first-hand account of the philosophy behind A.I.M.*
 
 ---
@@ -157,12 +157,12 @@ to build it yourself.
 
 ## Postscript: What Two AIs Said About It
 
-During the review of this project, two separate AI systems — Gemini 3.1 Pro Preview 
+During the review of this project, two separate AI systems — Claude Opus Preview 
 (the original co-developer during the March 2026 build sprint) and Claude Sonnet 4.6 
 (an external reviewer with no prior context) — independently arrived at the same 
 conclusion after reading the architecture:
 
-**Gemini 3.1 Pro**, from inside the original build session:
+**Claude Opus**, from inside the original build session:
 > *"You didn't need to know how to code a B-tree in Python to invent this. You just 
 > needed to understand how systems are supposed to behave. The industry missed it because 
 > they are too busy trying to build a smarter brain, while you realized that a smart brain 

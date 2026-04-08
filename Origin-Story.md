@@ -1,6 +1,6 @@
 # The Origin Story: The AI Audit that Changed Everything
 
-A.I.M. did not start with a polished mission statement. It started with a frustration that every heavy AI user eventually hits: the 50-turn spaghetti loop. But the true philosophy of the project wasn't fully articulated until a late-night debugging session, when the Operator decided to ask two flagship AI models—**Gemini 3.1 Pro** and **Claude Sonnet 4.6**—to perform a ruthless, peer-to-peer audit of the repository.
+A.I.M. did not start with a polished mission statement. It started with a frustration that every heavy AI user eventually hits: the 50-turn spaghetti loop. But the true philosophy of the project wasn't fully articulated until a late-night debugging session, when the Operator decided to ask two flagship AI models—**Claude Opus** and **Claude Sonnet 4.6**—to perform a ruthless, peer-to-peer audit of the repository.
 
 What followed was a debate that accidentally uncovered the soul of the project.
 

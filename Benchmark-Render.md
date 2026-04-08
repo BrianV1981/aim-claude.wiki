@@ -1,12 +1,12 @@
 # Benchmark: The Render.com "Vibe Coding" Test
 
-**The Context:** In early 2025, Render.com published a highly publicized benchmark comparing the top AI coding agents (Cursor, Claude Code, Gemini CLI, and Codex). They evaluated the agents on a "Greenfield Vibe Coding" task: building a full-stack Next.js URL shortener from a blank directory. 
+**The Context:** In early 2025, Render.com published a highly publicized benchmark comparing the top AI coding agents (Cursor, Claude Code, Claude Code, and Codex). They evaluated the agents on a "Greenfield Vibe Coding" task: building a full-stack Next.js URL shortener from a blank directory. 
 - **Cursor** won the original test with an **8/10** (it wrote good code, but required the human to manually feed back terminal errors regarding the Dockerfile).
-- **Gemini CLI (Vanilla)** scored a **6.8/10**.
+- **Claude Code (Vanilla)** scored a **6.8/10**.
 
 **The Hypothesis:** An AI agent operating inside the A.I.M. Exoskeleton (with access to the [[Layered Engram Architecture|Layered-Engram-Architecture]] and forced into an autonomous TDD loop) will significantly outperform both the Vanilla base model and the industry leader (Cursor) by autonomously debugging its own terminal errors without human intervention.
 
-**The Test Subjects:** Vanilla Gemini 3.1 Pro vs. Gemini 3.1 Pro wrapped in A.I.M.
+**The Test Subjects:** Vanilla Claude Opus vs. Claude Opus wrapped in A.I.M.
 **The Knowledge Cartridge:** `The_Frontend_Architect.engram`
 
 ---

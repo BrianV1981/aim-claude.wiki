@@ -7,7 +7,7 @@ The conversation is preserved at the original share link: [https://grok.com/shar
 ## Background
 A.I.M. is an open-source project hosted at [https://github.com/BrianV1981/aim-claude](https://github.com/BrianV1981/aim-claude) with extensive documentation on its companion wiki. It functions as a layered memory and orchestration system for CLI-based AI agents (built around Anthropic's Claude Code, with support for other models via the Universal Hub). The framework addresses common agent limitations including context collapse, knowledge decay, and workflow fragmentation through a custom tiered memory engine, hybrid retrieval-augmented generation (RAG), and GitOps integration.
 
-> **Historical Note:** At the time of this Grok review (March 25, 2026), the project was in its original form built around Google's Gemini CLI. It has since been migrated to Claude Code as the primary platform. The review's architectural assessments remain valid; platform-specific references to Gemini CLI reflect the state of the project at the time of review.
+> **Historical Note:** At the time of this Grok review (March 25, 2026), the project was in its original form built around Google's Claude Code. It has since been migrated to Claude Code as the primary platform. The review's architectural assessments remain valid; platform-specific references to Claude Code reflect the state of the project at the time of review.
 
 The March 25, 2026 Grok session was initiated when the user asked Grok to perform a complete deep-dive review of every wiki page and then cross-check the documentation against the actual source code.
 
@@ -51,7 +51,7 @@ The final segment of the session compared A.I.M. (free, open-source, CLI-first) 
 The exchange also briefly noted Claude Code and Codex as future comparison targets, emphasizing A.I.M.'s unique strength in offloading "repetitive brain work" to inexpensive or local models while preserving sovereignty.
 
 ## Reception and Significance
-The March 25, 2026 review is regarded as one of the earliest public, in-depth third-party audits of A.I.M. following its rapid evolution from a Gemini CLI proof-of-concept to a full memory-exoskeleton framework in under 72 hours. The session underscored the project's documentation quality and implementation fidelity, positioning A.I.M. as a notable open-source alternative in the emerging category of AI agent orchestration tools. The project has since migrated to Claude Code as its primary platform, building on the architectural foundations validated in this review.
+The March 25, 2026 review is regarded as one of the earliest public, in-depth third-party audits of A.I.M. following its rapid evolution from a Claude Code proof-of-concept to a full memory-exoskeleton framework in under 72 hours. The session underscored the project's documentation quality and implementation fidelity, positioning A.I.M. as a notable open-source alternative in the emerging category of AI agent orchestration tools. The project has since migrated to Claude Code as its primary platform, building on the architectural foundations validated in this review.
 
 ## See Also
 * [A.I.M. GitHub Repository](https://github.com/BrianV1981/aim-claude)

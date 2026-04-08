@@ -1,6 +1,6 @@
 # Key Feature: The Universal Skills Framework (MCP-Driven Actions)
 
-**The Problem:** Every AI coding agent handles "tools" or "skills" differently. Each CLI uses its own plugin or hook system. If you write a brilliant Python script to query your company's Jira board, you have to rewrite the wrapper logic for each CLI you want to support.
+**The Problem:** Every AI coding agent handles "tools" or "skills" differently. OpenClaw uses its own skill system, Claude Code uses TypeScript hooks, Codex uses a `skills/` folder, and Claude Code relies on standard system prompts. If you write a brilliant Python script to query your company's Jira board, you have to rewrite the wrapper logic 4 different times to get it working across all 4 CLIs.
 
 **The Solution:** The A.I.M. Universal Skills Framework. A "Write Once, Run Anywhere" tool execution layer powered entirely by the **Model Context Protocol (MCP)**.
 
@@ -9,9 +9,9 @@
 ## 1. The Logic (Why MCP?)
 Instead of building a proprietary "A.I.M. Plugin System" that only works with our exoskeleton, A.I.M. turns the entire problem sideways. 
 
-A.I.M. already runs a persistent background `fastmcp` server (`scripts/mcp_server_claude.py`) to expose the [[Layered Engram Architecture|Layered-Engram-Architecture]] (Engram DB) to external applications. 
+A.I.M. already runs a persistent background `fastmcp` server (`src/mcp_server.py`) to expose the [Engram DB](Layered-Engram-Architecture) to external applications. 
 
-The Universal Skills Framework simply extends that existing server. Rather than teaching the *agent* how to run a tool, A.I.M. teaches the *MCP Server* how to run the tool. Because Cursor, VS Code, Claude Code, and Gemini all speak MCP natively, they automatically inherit every skill you write.
+The Universal Skills Framework simply extends that existing server. Rather than teaching the *agent* how to run a tool, A.I.M. teaches the *MCP Server* how to run the tool. Because Cursor, VS Code, and Claude Code all speak MCP natively, they automatically inherit every skill you write.
 
 ## 2. How it Works (The Execution)
 
@@ -29,7 +29,7 @@ You place a tiny `SKILL.md` or `skill.json` file next to it. This file tells the
 When A.I.M.'s MCP server starts up, it recursively scans the `skills/` directory. For every valid script it finds, it dynamically registers a new tool endpoint on the MCP server.
 
 ### Step 4: The Execution
-When Claude Code connects to the A.I.M. MCP server, it instantly sees the `fetch_jira` tool. 
+When you type `aim-claude tui` and assign Claude Code to your Frontal Lobe, Claude connects to the A.I.M. MCP server. It instantly sees the `fetch_jira` tool. 
 1. Claude decides to call the tool.
 2. It sends the JSON payload to the MCP Server.
 3. The MCP Server executes your `fetch_jira.sh` script on the local machine.
@@ -39,6 +39,6 @@ When Claude Code connects to the A.I.M. MCP server, it instantly sees the `fetch
 
 ## 3. The Ultimate Value Proposition
 **Total CLI Agnosticism.**
-If you switch to a different AI CLI tomorrow, you do not lose a single custom tool. You don't have to rewrite any wrappers. 
+If you hate the Claude Code tomorrow and decide to switch entirely to the new Anthropic Claude Code CLI, you do not lose a single custom tool. You don't have to rewrite any wrappers. 
 
 Because A.I.M. acts as the central nervous system (The MCP Host), any agent you plug into it instantly inherits your entire arsenal of custom actions. You build your toolkit for the *environment*, not for the *agent*.

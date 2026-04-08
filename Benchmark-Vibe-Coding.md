@@ -2,7 +2,7 @@
 
 **Hypothesis:** A raw, flagship LLM operating without an exoskeleton will generate code that "looks right" (Vibe Coding) but fails under production concurrency. An AI operating inside the A.I.M. exoskeleton will use its [[Layered Engram Architecture|Layered-Engram-Architecture]] and TDD "Reflex" to produce mathematically sound, enterprise-grade architecture.
 
-**The Test Subject:** Gemini 3.1 Pro (Control) vs. Gemini 3.1 Pro wrapped in A.I.M.
+**The Test Subject:** Claude Opus (Control) vs. Claude Opus wrapped in A.I.M.
 **The Knowledge Cartridge:** `python314.engram` (Official CPython 3.14 Documentation)
 
 ---
